@@ -1,27 +1,77 @@
-# Naspeurbaarheid van vereistes — GameForge AI V0.5
+# Volledigheids- en vereistenkontrole — GameForge AI V0.6
 
-**Bron nagegaan:** verwysde ChatGPT-gesprek “Vertaal na Afrikaans”, ID `6b1e7f40-2250-83ed-a512-d60abcc29853`, herwin op 13 Desember 2026. Die herwinning het ’n beperkte aantal beurte opgelewer; sommige lang assistentboodskappe is afgekap. Dit is dus ’n beste-poging-naspeuring, nie bewys van woordelikse volledigheid vir V0.1–V0.4 nie. Skermskote waarna die bron verwys, was nie as leesbare inhoud beskikbaar nie.
+**Bron:** ChatGPT-gesprek “Vertaal na Afrikaans” (ID `6b1e7f40-2250-83ed-a512-d60abcc29853`), beurten herwin met `read_thread` op 13 Desember 2026. **Status:** beste beskikbare herwinning; nie volledige woordelikse argief nie. V0.3, V0.4 en V0.5 is leesbaar; V0.2 se uitvoer stop by 20.000 tekens binne afdeling 14; die volledige voorafgaande V0.1-meesterinhoud is nie in die bereikbare thread nie. Die oorspronklike gesprek verwys na drie beeldbylaes, maar daardie beelde/volledige inhoud is nie deur die huidige herwinning bevestig nie. Daarom is historiese volledigheid nog nie bewys nie.
 
-| Vereiste | Herwonne bron | Plek in vaardigheid | Status |
-|---|---|---|---|
-| Hierdie werk lewer ’n herbruikbare vaardigheid; bou nie nou ’n speletjie nie | V0.4: vaardigheid is die produk, speletjie is bewysprojek | Doel en proses | Voldoen |
-| Toeganklik vir beginners; begeleide onderhoud | V0.2/V0.4 | Aanvang; onderhoud | Voldoen |
-| Ondersteun 2D en 3D; eerste verwysingspeletjie is 3D | V0.2 | Aanvang; verwysingspeletjie | Voldoen |
-| Plaaslik-eerste modelbeleid, aanlyn terugval, privaatheid | V0.3 | Grondbeginsels; aanvang | Voldoen; beperking op opsporing is duidelik |
-| Volhoubare projekgeheue en verifieerbare uitkomste | V0.3 en later | Projekstatus; proses | Voldoen |
-| Veelprojekbestuur en wisseling | Goedgekeurde V0.5-uitbreiding | Projekbestuur | Voldoen |
-| ASCII-koppelvlak | Goedgekeurde V0.5-uitbreiding | Projekbestuur | Voldoen |
-| Draagbare momentopname met werklike projeklêers | Goedgekeurde V0.5-uitbreiding | Projekstatus | Voldoen |
-| Afsondering tussen projekte | Goedgekeurde V0.5-uitbreiding | Projekbestuur | Voldoen |
-| Opsionele ontwikkelaaroudit, naspeurbaarheid en skeiding van private/openbare bron | Goedgekeurde V0.5-uitbreiding | Kritiese beoordeling; ouditspoor | Voldoen |
-| Kritiese beoordeling en nie-veranderende droë lopie | Goedgekeurde V0.5-uitbreiding | Droë lopie; kritiese beoordeling | Voldoen |
-| Verwysingspeletjie: omgewing, geveg, buit, skuilplek, vordering | V0.1-uittreksel en V0.2/V0.4 | Verwysingspeletjie | Gedeeltelik; opgesom uit herwonne uittreksel |
-| Aanvang, erkennings, een HTML-lêer, ingebedde bates, drie tale, openbare bates/lisensies | Vroeë gebruikersversoek en V0.2 | Opsionele enkele lêer; verwysingspeletjie | Gedeeltelik; presiese kriteria ontbreek |
-| Selfoon/rekenaarbeheer; toetsing; toekomstige veelspeler | V0.1-uittreksel | Verwysingspeletjie | Gedeeltelik |
-| Bewaar alle V0.1–V0.4-goedgekeurde teks woordeliks | Huidige gebruikersversoek | Hele vaardigheid | Ongeverifieer: brondraaie is afgekap; geen volledigheidsaanspraak nie |
+## Oorsprong en goedkeuring
+- Die gebruiker het V0.1–V0.4 as goedgekeurde basis aangedui, met V0.5 as uitbreiding.
+- V0.2 gebruiker: 2D én 3D; enkele sin/voorbeeld om te begin; begeleide onderhoud; eenvoudiger offline model as implementeringsbeperking; behou vorige inhoud.
+- V0.3 gebruiker keur plaaslike model eerste, frontier-model as onvoldoende/plaaslike fallback, modelkeuse by opstart, permanente projekgeheue/ouditspoor en vorige inhoud goed.
+- V0.4 gebruiker keur die produkdoel/roetekaart en uitbreiding na UTT/toeganklikheid goed.
+- V0.5 gebruiker keur multi-projek, ASCII-status, draagbare snapshots, onafhanklike audit, critic review en dry-run goed.
+- Huidige versoek voeg twee afsonderlike teikengebruikte weergawes by: Frontier tot 30.000 karakters; Light tot die helfte (15.000), met dieselfde kernkonteks. Dit is huidige eksplisiete vereiste.
+- Assistant-voorstelle (bv. GameForge AI-naam, PPSP naam, tegnologievoorkeure, toekomstige produkte) is as voorstelle gemerk waar oorspronklike goedkeuring/eksakte gewigte nie herwin kon word nie.
 
-## Oorsprong en bewyse
-- Gebruikersvereistes en assistentvoorstelle is verskillend. Voorgestelde items word nie as goedgekeur beskryf nie.
-- Geen speletjie is vir hierdie vaardigheidspakket gebou nie.
-- Droë-lopie-uitvoer is ’n simulasie; dit bewys nie dat die vaardigheid met ’n werklike model werk of dat ’n speletjie loop nie.
-- Beskikbare bron ondersteun nie ’n volledigheidsaanspraak nie. ’n Volledige geskiedenisuitvoer of ontbrekende V0.1–V0.4-teks is nodig om die gaping te sluit.
+## Verifikasie van promptvariante
+- `SKILL.md` is die uitgebreide Frontier-uitgawe.
+- `SKILL_LIGHT.md` is die kompakte kleinmodel-uitgawe.
+- Elke uitgawe is selfstandig: opstart, modus, onderhoud, tegnologie, projekbestuur, verwysingsprojek, geheue, toetsing, dry-run en kritikus is in elkeen.
+- Frontier is vir ’n groot model as uitvoeringsteiken; dit beweer nie dat modelkeuse outomaties infrastruktuur opspoor nie.
+- Light is vir ’n klein plaaslike/aflyn model en stel taakverdeling, beperkte konteks en konkrete stop-/hervatstappe voor.
+- Beide behou lokale-eerste, privacy, modelwisseling, beginneronderhoud, 2D/2.5D/3D en die oorspronklike verwysingspelvereistes.
+- Karaktertelling word vir die presiese lêerinhoud aangeteken. Maksima: Frontier ≤30.000; Light ≤15.000. Geen afhanklikheid van README/audit om die prompt te laat werk nie.
+
+## Eisenmatrix
+
+| ID | Oorsprong | Vereiste / status |
+|---|---|---|
+| P01 | V0.1-uittreksel | Oorspronklike 3D-bo-aansig-onttrekkingskieter; oorspronklike identiteit, risiko/beloning, buit, veilige skuilplek, permanente vordering. In beide prompts: GEDek uit sigbare uittreksel. Volledige V0.1: ONVERIFIEER |
+| P02 | V0.1-uittreksel | Verwysings: Arc Raiders (onttrekking/robot/oorlewing), Stardew Valley (basis/versamelings/vordering), Blade Runner (donker industriële atmosfeer), The Ascent (3D bo-aansig). Vermy nabootsing. GEDek |
+| P03 | V0.1-uittreksel | Volwasse gestileerde geveg: bloedspore/poele, ragdoll, soms verminking, klank/pynkrete, kamera-impak, patroondoppies, drone-wrak, verstelbare intensiteit, mobiele prestasie. GEDek |
+| P04 | V0.1-uittreksel | Donker/geroeste/beskadigde industriële kuns; spesifieke ongewenste generiese neon/blokgrafika/strokiesprent/steriele wêreld. GEDek |
+| P05 | V0.1-uittreksel + gebruiker | Een HTML, embedded code/music/assets; offline where supported; external libs may be used then embedded; open/public assets and links. GEDek met licensie/tegniese voorbehoud |
+| P06 | V0.1-uittreksel | Three.js/Babylon vir 3D; Phaser 2D; Rapier, Howler/Web Audio; biblioteekmatriks uitbrei. GEDek; keuse is per behoefte, nie vas nie |
+| P07 | V0.1-uittreksel | Mobiele virtuele knuppels, touch/desktop, opsionele controller, grafika pas toestel aan. GEDek |
+| P08 | V0.1-uittreksel | Afrikaans/Nederlands/Russies; UI, intro, items, instellings, credits; Engelse spelerterme vermy; terminologietabel. GEDek |
+| P09 | V0.1-uittreksel | Assets-lisensieregister: URL, outeur, lisensie, attributie, aanpassings; voorkeur CC0; verifieer werklik. GEDek |
+| P10 | V0.1-uittreksel | Rolle: ontwerper, argitek, grafika/klank, programmeerder, toets, critic, fixer, release. GEDek as verantwoordelikhede |
+| P11 | V0.1-uittreksel | Geen suksesbewering sonder toetsbewyse; foutopspoor/herstel/regressie. GEDek |
+| P12 | V0.2 | Algemeen: 2D, 2.5D, 3D, genre-agnosties; Canvas/Phaser/PixiJS/Three/Babylon/WebGL/WebGPU matriks; eenvoudigste toepaslike stack. GEDek |
+| P13 | V0.2 | Aanvangsbedoelings: spelidee, volledige prompt, bestaande HTML, beeld, video, fout, verbetering, geen idee; eksplisiete `/speletjie`. GEDek |
+| P14 | V0.2/V0.4 | Begeleide onderhoud: een vraag, eenvoudig, voorbeelde, geen herhaling, “besluit jy”, praktiese gevolge, besluiteregister, pouse/hervat, goedkeuring. GEDek |
+| P15 | V0.2/V0.3 | Klein plaaslike LLM beperkings: konteks, foute, opgesplitste take, test, prevent false claims; tool access is separate. GEDek |
+| P16 | V0.2 | Drie modi (beginner, ervaren, outonoom), standaard 14-fase siklus en twee approval gates. GEDek |
+| P17 | V0.2/V0.3 | Skill modularity, project memory, full offline distinction; locally saved assets/libs, no false web/video claims. GEDek |
+| P18 | V0.3 | Local-first; named online fallback; hybrid only with user permission; no external private data transfer. GEDek |
+| P19 | V0.3 | Startup capability self-check; statuses verified/user-confirmed/inferred/unknown; no invented model/tool facts. GEDek |
+| P20 | V0.3 | Five memory types: normative prompt, current status, live audit, decision register, resume doc. GEDek |
+| P21 | V0.3 | Audit fields and factual log (no internal thought chain), continuous update, evidence. GEDek |
+| P22 | V0.3 | Handoff and resume protocol, inspect actual source, rerun available regressions, report conflicts, avoid unnecessary rewrite. GEDek |
+| P23 | V0.3 | Unexpected interruption and safe/atomic checkpoints; hierarchy of authority. GEDek |
+| P24 | V0.3 | Quality indices A game /100, B process /100 and planned survival tests OOR-001..010; V0.4 adds C accessibility /100. GEDek; exact approved weights UNKNOWN |
+| P25 | V0.4 | UTT-001 absolute beginner, no programming or AI, possible speech-first/literacy barriers/digital limitations. GEDek |
+| P26 | V0.4 | Progressive complexity commands and optional voice support depending on host. GEDek |
+| P27 | V0.4 | Product purpose: skill/methodology is main product; game proof project; masterprompt first, then practical game, general skill, local agent. GEDek |
+| P28 | V0.4 | Portfolio/YouTube/professional applications; no guaranteed income; publish real evidence. GEDek |
+| P29 | V0.5 | Multiple isolated projects, IDs, resume/switch examples, not falsely parallel. GEDek |
+| P30 | V0.5 | ASCII project manager, human language requests. GEDek |
+| P31 | V0.5 | PPSP snapshot in ASCII + JSON, real files, manifest/hashes where available. GEDek |
+| P32 | V0.5 | Separate sanitized optional public audit from private source history; critic completeness, traceability, dry-run. GEDek |
+| P33 | This request | Two distinct editions: Frontier ≤30k, Light ≤15k; same requirements/core; each independently usable. Counted before publication |
+| P34 | All versions | Not build a game during prompt design; show exact evidence/limits and never report simulated work as actual. GEDek |
+
+## Kritikusbeoordeling voor publikasie
+Kontrolelys:
+- [x] Twee aparte, selfstandige promptvariante.
+- [x] Aanvangsfrases/commands en startup inspection.
+- [x] Duidelike modelteikens (Frontier vs small local), met local-first policy en geen false auto-detection.
+- [x] Beginner-interview met konkrete vraagareas en conversational behavior.
+- [x] 2D/2.5D/3D keusematrix en engine/library naamverwysings.
+- [x] Original reference-game specs and asset/licensing/translation/mobile/offline requirements.
+- [x] Workflow, roles, approvals, quality dimensions, tests, memory/audit, snapshots and multi-project.
+- [x] Known unknowns remain explicit.
+- [x] Public docs exclude private conversation text; only sanitized summary/ID and citations are included.
+- [ ] Historical completeness of all V0.1–V0.4 wording: cannot be checked because full V0.1 and tail of V0.2 are unavailable.
+- [ ] Original screenshot-specific requirements: attachments not verified in this source read.
+- [ ] Exact weights inside quality score rubrics: not recovered, thus left proposed.
+
+**Reviewer conclusion:** The two drafts are materially more complete and traceable against the accessible approved source. They must be labeled a best-effort V0.6 reconstruction, not verbatim-complete historical copies. Do not remove these unresolved items in the published files.
