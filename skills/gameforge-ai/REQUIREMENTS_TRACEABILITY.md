@@ -1,6 +1,6 @@
 # Volledigheids- en vereistenkontrole — GameForge AI V0.6
 
-**Bron:** ChatGPT-gesprek “Vertaal na Afrikaans” (ID `6b1e7f40-2250-83ed-a512-d60abcc29853`), beurten herwin met `read_thread` op 13 Desember 2026. **Status:** beste beskikbare herwinning; nie volledige woordelikse argief nie. V0.3, V0.4 en V0.5 is leesbaar; V0.2 se uitvoer stop by 20.000 tekens binne afdeling 14; die volledige voorafgaande V0.1-meesterinhoud is nie in die bereikbare thread nie. Die oorspronklike gesprek verwys na drie beeldbylaes, maar daardie beelde/volledige inhoud is nie deur die huidige herwinning bevestig nie. Daarom is historiese volledigheid nog nie bewys nie.
+**Bron:** ChatGPT-gesprek “Vertaal na Afrikaans” (ID `6b1e7f40-2250-83ed-a512-d60abcc29853`), beurten herwin met `read_thread` op 13 Desember 2026. **Status:** beste beskikbare herwinning; nie volledige woordelikse argief nie. V0.3, V0.4 en V0.5 is leesbaar; V0.2 se uitvoer stop by 20.000 tekens binne afdeling 14; die volledige voorafgaande V0.1-meesterinhoud is nie in die bereikbare thread nie. Drie beeldbylaes uit die oorspronklike gesprek is in hierdie herstelronde nagegaan; hulle gee aanvullende visuele/funksionele besonderhede. Daarom is historiese volledigheid nog nie bewys nie.
 
 ## Oorsprong en goedkeuring
 - Die gebruiker het V0.1–V0.4 as goedgekeurde basis aangedui, met V0.5 as uitbreiding.
@@ -25,12 +25,12 @@
 | ID | Oorsprong | Vereiste / status |
 |---|---|---|
 | P01 | V0.1-uittreksel | Oorspronklike 3D-bo-aansig-onttrekkingskieter; oorspronklike identiteit, risiko/beloning, buit, veilige skuilplek, permanente vordering. In beide prompts: GEDek uit sigbare uittreksel. Volledige V0.1: ONVERIFIEER |
-| P02 | V0.1-uittreksel | Verwysings: Arc Raiders (onttrekking/robot/oorlewing), Stardew Valley (basis/versamelings/vordering), Blade Runner (donker industriële atmosfeer), The Ascent (3D bo-aansig). Vermy nabootsing. GEDek |
-| P03 | V0.1-uittreksel | Volwasse gestileerde geveg: bloedspore/poele, ragdoll, soms verminking, klank/pynkrete, kamera-impak, patroondoppies, drone-wrak, verstelbare intensiteit, mobiele prestasie. GEDek |
+| P02 | V0.1-uittreksel + beeld 1 | Verwysings: Arc Raiders (onttrekking/robot/oorlewing), Stardew Valley (basis/versamelings/permanente items), Blade Runner (donker distopie), The Ascent (3D bo-aansig). Vermy nabootsing. GEDek; beeld nagegaan |
+| P03 | V0.1-uittreksel + beelde 2–3 | Gebruiker vra uitdruklik ultra-geweld op Kill Bill/Crazy 88-vlak: groot hoeveelhede bloed/gore, ledemaatverlies, bloed op straat/vloer/mure/in water; ook ragdoll, impak-/pynklanke, kameraskudding, patroondoppies, drone-wrak. Intensiteitsbeheer vir mobiel is assistentvoorstel. GEDek; beelde nagegaan |
 | P04 | V0.1-uittreksel | Donker/geroeste/beskadigde industriële kuns; spesifieke ongewenste generiese neon/blokgrafika/strokiesprent/steriele wêreld. GEDek |
 | P05 | V0.1-uittreksel + gebruiker | Een HTML, embedded code/music/assets; offline where supported; external libs may be used then embedded; open/public assets and links. GEDek met licensie/tegniese voorbehoud |
 | P06 | V0.1-uittreksel | Three.js/Babylon vir 3D; Phaser 2D; Rapier, Howler/Web Audio; biblioteekmatriks uitbrei. GEDek; keuse is per behoefte, nie vas nie |
-| P07 | V0.1-uittreksel | Mobiele virtuele knuppels, touch/desktop, opsionele controller, grafika pas toestel aan. GEDek |
+| P07 | V0.1-uittreksel | V1 enkelspeler teen rekenaar; veelspeler later; mobiele virtuele knuppels, touch/desktop, opsionele controller, grafika pas toestel aan. GEDek |
 | P08 | V0.1-uittreksel | Afrikaans/Nederlands/Russies; UI, intro, items, instellings, credits; Engelse spelerterme vermy; terminologietabel. GEDek |
 | P09 | V0.1-uittreksel | Assets-lisensieregister: URL, outeur, lisensie, attributie, aanpassings; voorkeur CC0; verifieer werklik. GEDek |
 | P10 | V0.1-uittreksel | Rolle: ontwerper, argitek, grafika/klank, programmeerder, toets, critic, fixer, release. GEDek as verantwoordelikhede |
@@ -42,7 +42,7 @@
 | P16 | V0.2 | Drie modi (beginner, ervaren, outonoom), standaard 14-fase siklus en twee approval gates. GEDek |
 | P17 | V0.2/V0.3 | Skill modularity, project memory, full offline distinction; locally saved assets/libs, no false web/video claims. GEDek |
 | P18 | V0.3 | Local-first; named online fallback; hybrid only with user permission; no external private data transfer. GEDek |
-| P19 | V0.3 | Startup capability self-check; statuses verified/user-confirmed/inferred/unknown; no invented model/tool facts. GEDek |
+| P19 | V0.3 + gebruiker | Opstart self-check; statusse GEVERIFIEER/BEVESTIG/AFGELEI/ONBEKEND; geen uitgedinkte model/tool feite. Gebruiker noem “Preo 1”, V0.3-assistent stel Phi-4-mini voor: onopgeloste naamafwyking wat navraag verg. GEDek |
 | P20 | V0.3 | Five memory types: normative prompt, current status, live audit, decision register, resume doc. GEDek |
 | P21 | V0.3 | Audit fields and factual log (no internal thought chain), continuous update, evidence. GEDek |
 | P22 | V0.3 | Handoff and resume protocol, inspect actual source, rerun available regressions, report conflicts, avoid unnecessary rewrite. GEDek |
@@ -56,7 +56,7 @@
 | P30 | V0.5 | ASCII project manager, human language requests. GEDek |
 | P31 | V0.5 | PPSP snapshot in ASCII + JSON, real files, manifest/hashes where available. GEDek |
 | P32 | V0.5 | Separate sanitized optional public audit from private source history; critic completeness, traceability, dry-run. GEDek |
-| P33 | This request | Two distinct editions: Frontier ≤30k, Light ≤15k; same requirements/core; each independently usable. Counted before publication |
+| P33 | Hierdie versoek | Twee selfstandige uitgawes: Frontier 25,190 chars ≤30k; Light 14,845 chars ≤15k; dieselfde vereistefamilies. Getel voor publikasie |
 | P34 | All versions | Not build a game during prompt design; show exact evidence/limits and never report simulated work as actual. GEDek |
 
 ## Kritikusbeoordeling voor publikasie
@@ -71,7 +71,7 @@ Kontrolelys:
 - [x] Known unknowns remain explicit.
 - [x] Public docs exclude private conversation text; only sanitized summary/ID and citations are included.
 - [ ] Historical completeness of all V0.1–V0.4 wording: cannot be checked because full V0.1 and tail of V0.2 are unavailable.
-- [ ] Original screenshot-specific requirements: attachments not verified in this source read.
+- [x] Screenshots 1–3 visueel nagegaan; single-player V1/future multiplayer and ultra-violence details reflected in both prompts.
 - [ ] Exact weights inside quality score rubrics: not recovered, thus left proposed.
 
 **Reviewer conclusion:** The two drafts are materially more complete and traceable against the accessible approved source. They must be labeled a best-effort V0.6 reconstruction, not verbatim-complete historical copies. Do not remove these unresolved items in the published files.
