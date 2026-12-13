@@ -105,3 +105,8 @@ Kontrolelys:
 - Finale keuse ná tegniese werk: (1) open/speel WebCanvas, (2) genereer/wys volledige prompt, (3) albei. Herhaal na elke uitgevoerde keuse totdat gebruiker “stop, dankie” sê.
 - Frontier promptlimiet is nou 60 000 karakters; Light 30 000. Voorbeeldprompts, gegenereerde promptvoorbeelde, spelkenmerke, MIDI en WebCanvas-reëls word in aparte Markdown-verwysingslêers gepubliseer.
 - Oop punte word as vrae behou; geen MIDI-nootkaart, lewensstraf, naam/credits, punte of globale berging word uitgedink.
+
+
+### V0.9-keusehek: tydsberekening
+- Die volledige speletjie-prompt en tegniese ontwerp word eers afgehandel. Net voor finale speelbare WebCanvas-app geskep/gelewer word, vra: (1) bou/open/speel; (2) wys volledige prompt; (3) albei.
+- Keuse 2 lewer die Markdown-prompt maar bou nie finale speletjie nie. Keuse 1/3 skep WebCanvas-artefak via API, verifieer en open dit. Herhaal na elke uitgevoerde keuse totdat gebruiker “stop, dankie” sê.
