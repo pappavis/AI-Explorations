@@ -80,9 +80,9 @@ Kontrolelys:
 ## V0.7-aanvulling: gebruiksvoorbeelde en kompakte koppelvlak
 - Gebruiker vereis letterlike voorbeeldinteraksies in beide modeluitgawes: herkenbare begin, keuse van spelsoort en dialoog vir iemand sonder rekenaarervaring.
 - ASCII-/geformateerde teks is die basiskoppelvlak; klikbare grafika is voorkeur slegs wanneer die host dit werklik bied. Teksalternatief bly beskikbaar.
-- Verstekterugvoer is kort en bevat status plus een volgende vraag. Die gebruiker kan ’n langer plan/verslag vra. Die ontwikkelingsfases, inhoudelike vrae, goedkeurings en toetsproses word nie daardeur verkort nie.
+- Verstekterugvoer is kort: na elke stap toon STATUS en VOLGENDE aksie/vraag; ’n langer plan is op versoek beskikbaar. Die gebruiker kan ’n langer plan/verslag vra. Die ontwikkelingsfases, inhoudelike vrae, goedkeurings en toetsproses word nie daardeur verkort nie.
 - Frontier-voorbeeldafdeling is ingevoeg ná die begeleide onderhoud en vóór tegnologiekeuse: “Voorbeeldgesprek: begin, kies en hou dit lig”. Light-voorbeeldafdeling: “Voorbeeldinteraksies (praktiese begin)”.
-- Finale telling Frontier: 26974/30.000; Light: 14874/15.000 karakters.
+- Finale telling Frontier: 27119/30.000; Light: 14923/15.000 karakters.
 
 ## V0.7-aanvulling: Ouma Miems-geval oudit
 - Frontier verwys na AUDIT_TRAIL.md as uitgebreide, leesbare oudit met historiese GameForge-ontwikkeling en beskikbare Ouma Miems-projekverslag.

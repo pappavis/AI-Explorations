@@ -2,8 +2,8 @@
 
 Gebruik per sessie een selfstandige prompt:
 
-- [Frontier-uitgawe](SKILL.md): groot frontiermodel; 26.974 karakters (maksimum 30.000).
-- [Light-uitgawe](../gameforge-ai-light/SKILL.md): klein plaaslike/aflynmodel; 14.874 karakters (maksimum 15.000).
+- [Frontier-uitgawe](SKILL.md): groot frontiermodel; 27.119 karakters (maksimum 30.000).
+- [Light-uitgawe](../gameforge-ai-light/SKILL.md): klein plaaslike/aflynmodel; 14.923 karakters (maksimum 15.000).
 
 Albei bevat nou letterlike begin- en voorbeeldgesprekke vir iemand sonder rekenaarervaring, ASCII-keuses as teksstandaard, grafiese keuses slegs wanneer die host dit werklik ondersteun, kort verstekstatus en ’n opsionele langer plan. Die volledige onderhoud, vereistes, goedkeurings en toetsvloei bly behoue.
 
