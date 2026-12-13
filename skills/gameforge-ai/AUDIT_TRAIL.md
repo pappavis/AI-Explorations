@@ -173,3 +173,14 @@ As die projek hervat word, vra eers vir die oorspronklike aanhangsel en HTML. Mo
 5. Merk elke bewering: bronbevestig, gebruikerterugvertel, toetsverslag, afleiding of onbekend.
 6. Noem ’n toets geslaag net as dit werklik uitgevoer is en die resultaat bewaar is. Simulasie is nie toets nie.
 7. Moenie ontbrekende geskiedenis as feit herskep nie. Voeg nuut ontdekte bronne as gedateerde addendum by en beskryf watter onsekerheid opgelos is.
+
+
+## A8. Gebruikerstoets van die prompt: afleweringsfout — 13 Desember 2026
+
+**GEBRUIKER TERUGVERTEL:** Die gebruiker het GameForge se prompt uitgeprobeer en was oor die algemeen tevrede, maar die eindresultaat was HTML-bronkode. Die gebruiker is toe aangesê om die kode self te kopieer/plak en dit via ’n blaaier af te laai. Die gebruiker het dit as onaanvaarbare eindgebruikerslas geïdentifiseer. Die presiese speletjie, betrokke host, gebruikte API, HTML-inhoud en die volledige gesprek-/uitvoeringslog is nie in hierdie terugvoer aangeheg nie; hierdie oudit vul dit nie in nie.
+
+**Besluit en vereiste:** Finale produk vir ’n versoekte webspeletjie/webtoepassing moet die oopmaakbare WebCanvas-toepassing self wees, geskep en gelewer deur die beskikbare host se werklike WebCanvas/Canvas-app-API. Rou HTML/codeblocks/kopieer-plak of ’n instruksie om dit self in die blaaier te bou is nie voldoende aflewering nie. Kode mag intern as implementering dien.
+
+**Verifikasieplig:** Inspekteer of API/toegang werklik beskikbaar is; skep die artefak; maak dit oop/voorbeskou; toets dat dit laai en die kerninteraksie werk. Gee eenvoudige aflaai-/deelstappe wat by die waargenome app-koppelvlak pas. Moenie knoppies of funksies versin nie. As die API ontbreek/geblokkeer is, meld presies dit en vra vir die ontbrekende host/toegang; moenie ’n ander eindformaat asof dit aanvaarbaar is aflewer nie. ’n Enkel-HTML-vereiste is ’n interne implementeringsbesluit, nie toestemming om die bron as eindproduk te gee nie.
+
+**Status:** Hierdie verandering voeg die grens by beide promptuitgawes en die README/naspeurbaarheid. Die oorspronklike HTML-resultaat is nie deur hierdie verandering heropen of herstel nie; hierdie taak herstel die GameForge-skill se toekomstige afleweringsreëls.
