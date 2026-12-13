@@ -173,3 +173,36 @@ As die projek hervat word, vra eers vir die oorspronklike aanhangsel en HTML. Mo
 5. Merk elke bewering: bronbevestig, gebruikerterugvertel, toetsverslag, afleiding of onbekend.
 6. Noem ’n toets geslaag net as dit werklik uitgevoer is en die resultaat bewaar is. Simulasie is nie toets nie.
 7. Moenie ontbrekende geskiedenis as feit herskep nie. Voeg nuut ontdekte bronne as gedateerde addendum by en beskryf watter onsekerheid opgelos is.
+
+
+## A8. Gebruikerstoets van die prompt: afleweringsfout — 13 Desember 2026
+
+**GEBRUIKER TERUGVERTEL:** Die gebruiker het GameForge se prompt uitgeprobeer en was oor die algemeen tevrede, maar die eindresultaat was HTML-bronkode. Die gebruiker is toe aangesê om die kode self te kopieer/plak en dit via ’n blaaier af te laai. Die gebruiker het dit as onaanvaarbare eindgebruikerslas geïdentifiseer. Die presiese speletjie, betrokke host, gebruikte API, HTML-inhoud en die volledige gesprek-/uitvoeringslog is nie in hierdie terugvoer aangeheg nie; hierdie oudit vul dit nie in nie.
+
+**Besluit en vereiste:** Finale produk vir ’n versoekte webspeletjie/webtoepassing moet die oopmaakbare WebCanvas-toepassing self wees, geskep en gelewer deur die beskikbare host se werklike WebCanvas/Canvas-app-API. Rou HTML/codeblocks/kopieer-plak of ’n instruksie om dit self in die blaaier te bou is nie voldoende aflewering nie. Kode mag intern as implementering dien.
+
+**Verifikasieplig:** Inspekteer of API/toegang werklik beskikbaar is; skep die artefak; maak dit oop/voorbeskou; toets dat dit laai en die kerninteraksie werk. Gee eenvoudige aflaai-/deelstappe wat by die waargenome app-koppelvlak pas. Moenie knoppies of funksies versin nie. As die API ontbreek/geblokkeer is, meld presies dit en vra vir die ontbrekende host/toegang; moenie ’n ander eindformaat asof dit aanvaarbaar is aflewer nie. ’n Enkel-HTML-vereiste is ’n interne implementeringsbesluit, nie toestemming om die bron as eindproduk te gee nie.
+
+**Status:** Hierdie verandering voeg die grens by beide promptuitgawes en die README/naspeurbaarheid. Die oorspronklike HTML-resultaat is nie deur hierdie verandering heropen of herstel nie; hierdie taak herstel die GameForge-skill se toekomstige afleweringsreëls.
+
+
+## A9. Spelkenmerke en herhaalde eindkeuse — 13 Desember 2026
+
+**BRONBEVESTIG:** Die gebruiker vra dat die vaardigheid, waar dit by speletjie pas, oor lewens (bv. drie of vyf), telling/top-10-spelers en ’n opsionele erkenningskerm vra. Die gebruiker wil ook vra wie die speletjie gemaak het. Hierdie funksies is nie verpligtend vir elke genre nie; keuse bly by gebruiker.
+
+**BRONBEVESTIG:** Plaaslike tellingbewaring kan probeer word met koekies/cache. Indien dit beskerm/geblokkeer is, mag dit nooit die speletjie laat misluk of verhinder dat dit gespeel word nie. Die spesifikasie maak dit beste poging: probeer beskikbare toegelate plaaslike berging, hanteer weiering/fout, val terug na sessietelling en meld verlies aan permanente bewaring. Geen wêreldwye of multi-toestel top-10 word aanvaar sonder bediener/backend en uitdruklike toestemming nie.
+
+**BRONBEVESTIG:** MIDI is ’n aparte moontlike uitbreiding, sonder volledige spesifikasie. Die gebruiker se voorbeeld is om vallende waterdruppels met gekose MIDI-note te vang. Die nootkeuse, kartering, reëls, hardeware en styl is onbekend; die vaardigheid moet dit vra en werklike host-/blaaiervermoë nagaan voordat dit belowe word.
+
+**BRONBEVESTIG:** Eindteiken is ’n speletjie wat gebruiker in WebCanvas/browser op iPhone/iPad, mobiele toestel, laptop en Windows/macOS/Linux kan begin. Dit is ’n teikenoogmerk, nie outomaties bewese verenigbaarheid nie. Ontwerp responsief; toets elke beskikbare teiken en merk die res ONGETOETS.
+
+**BRONBEVESTIG:** Ná die tegniese werk, net voor aanbieding van speelbare WebCanvas-weergawe, moet die gebruiker ’n herhaalbare keuse kry: (1) open/speel, (2) genereer/wys volledige prompt, (3) albei. Ná elke keuse vra weer; eindig eers wanneer gebruiker stop sê.
+
+**Karakterlimiete en biblioteek:** Frontier-limiet is deur gebruiker verhoog na 60 000; Light bly die helfte, 30 000. Verskeie Markdown-lêers mag aparte voorbeeldopdragte, gegenereerde speletjieprompts, kenmerkspesifikasie, MIDI en WebCanvas-aflewering verduidelik. Voorbeelde is as illustrasies gemerk en mag nie as spelvereistes oorgedra word nie.
+
+**Nie-aanname:** Geen lewens, punte, naam, MIDI-instelling, platformtoets, aanlynranglys of aflaai-/deelknoppie word veronderstel. Die artefak moet via werklike WebCanvas API geopen word; broncode alleen is nie die eindproduk nie.
+
+
+## A10. Tydsberekening van finale keusehek
+
+**BRONBEVESTIG:** Gebruiker wil hê dat die hele prompt-/tegniese voorbereidingsproses eers afgehandel word. Net voor die finale speelbare weergawe gemaak/gelewer word, bied die model drie keuses: 1) bou en open/speel WebCanvas; 2) wys/genereer volledige speletjie-prompt; 3) albei. Ná elke voltooide keuse vra die model weer, totdat gebruiker “stop, dankie” sê. Dus mag keuse 2 slegs die prompt lewer; die finale speletjie-artefak word eers gebou wanneer gebruiker 1 of 3 kies. Hierdie volgorde word in prompts en WebCanvas-protokol aangedui.

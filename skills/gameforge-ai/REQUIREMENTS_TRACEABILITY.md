@@ -82,9 +82,31 @@ Kontrolelys:
 - ASCII-/geformateerde teks is die basiskoppelvlak; klikbare grafika is voorkeur slegs wanneer die host dit werklik bied. Teksalternatief bly beskikbaar.
 - Verstekterugvoer is kort: na elke stap toon STATUS en VOLGENDE aksie/vraag; ’n langer plan is op versoek beskikbaar. Die gebruiker kan ’n langer plan/verslag vra. Die ontwikkelingsfases, inhoudelike vrae, goedkeurings en toetsproses word nie daardeur verkort nie.
 - Frontier-voorbeeldafdeling is ingevoeg ná die begeleide onderhoud en vóór tegnologiekeuse: “Voorbeeldgesprek: begin, kies en hou dit lig”. Light-voorbeeldafdeling: “Voorbeeldinteraksies (praktiese begin)”.
-- Finale telling Frontier: 27119/30.000; Light: 14923/15.000 karakters.
+- Finale telling Frontier: 28525/30.000; Light: 14853/15.000 karakters.
 
 ## V0.7-aanvulling: Ouma Miems-geval oudit
 - Frontier verwys na AUDIT_TRAIL.md as uitgebreide, leesbare oudit met historiese GameForge-ontwikkeling en beskikbare Ouma Miems-projekverslag.
 - Ouma-geval is beperk tot die beskikbare finale ChatGPT-beurt: die oorspronklike aanhangsel is nie teruggegee nie. Oudit skei finale-assistentverslag, gebruiker se latere terugvertelling en onbekende besonderhede; dit beweer nie dat die oorspronklike lêer of toetse hier herhaal is nie.
 - Persoonlike besonderhede is uit die publieke oudit weggelaat. Die oorspronklike klets/aanhangsel bly die private bron.
+
+
+## V0.8-aanvulling: finale WebCanvas-aflewering
+- Gebruiker het bevestig dat die GameForge-prompt gebruik is; ontevrede met die finale vorm omdat dit rou HTML-kode en kopieer/plak-/blaaierinstruksies aan die gebruiker gegee het.
+- Nuwe verpligte grens vir beide uitgawes: ’n webspeletjie/-toepassing se finale produk is ’n oopmaakbare WebCanvas-toepassing, geskep deur die host se werklike WebCanvas/Canvas-app-API. Broncode kan intern die implementering wees; codeblock of HTML-lêer is nie ’n plaasvervanger vir die toepassing nie.
+- Vaardigheid moet API-/tooltoegang inspekteer, artefak skep en voorbeskou, en laai/kerninteraksies nagaan. Finale antwoord lewer die artefak self, plus eenvoudige aflaai-/deelstappe wat ooreenstem met bevestigde koppelvlakfunksies. Geen knoppie, aflaai of deelvermoë word aangeneem nie.
+- Indien API nie beskikbaar is, moet model die presiese hindernis noem en wag vir WebCanvas-toegang/host; moenie stilweg terugval na rou HTML of voltooiing beweer nie. Enkel-HTML-vereiste dui op interne implementering, nie die finale afleweringsformaat nie.
+
+
+## V0.9-aanvulling: spelkeuses, MIDI, WebCanvas en herhaalde eindkeuse
+- Gebruiker voeg opsionele lewens (bv. 3 of 5), top-10-tellings, koekie/cache-berging sonder blokkeer van die spel, opsionele creditskerm en vraag na speletjiemaker by.
+- Hierdie kenmerke is nie universaal nie: vra per spel en moenie toepas as gebruiker dit nie kies nie. Plaaslike top-10 is beste poging; bergingsfout moet nie spelbegin of speel blokkeer nie. Geen globale/gesinkroniseerde ranglys sonder goedgekeurde backend nie.
+- MIDI is ’n aparte, opsionele modulêre spesifikasie. Vallende waterdruppels met gekose MIDI-note is ’n gebruiker-voorbeeld; note, kartering, reëls en styl bly oop totdat gebruiker dit kies en host/blaaier se werklike MIDI-vermoë nagegaan is.
+- Speelbare WebCanvas moet op gebruiker se mobiele/desktop browser-teiken ontwerp word: iPhone/iPad/Android, Windows/macOS/Linux waar toepaslik. Toets per beskikbare toestel; noem ander as ONGETOETS.
+- Finale keuse ná tegniese werk: (1) open/speel WebCanvas, (2) genereer/wys volledige prompt, (3) albei. Herhaal na elke uitgevoerde keuse totdat gebruiker “stop, dankie” sê.
+- Frontier promptlimiet is nou 60 000 karakters; Light 30 000. Voorbeeldprompts, gegenereerde promptvoorbeelde, spelkenmerke, MIDI en WebCanvas-reëls word in aparte Markdown-verwysingslêers gepubliseer.
+- Oop punte word as vrae behou; geen MIDI-nootkaart, lewensstraf, naam/credits, punte of globale berging word uitgedink.
+
+
+### V0.9-keusehek: tydsberekening
+- Die volledige speletjie-prompt en tegniese ontwerp word eers afgehandel. Net voor finale speelbare WebCanvas-app geskep/gelewer word, vra: (1) bou/open/speel; (2) wys volledige prompt; (3) albei.
+- Keuse 2 lewer die Markdown-prompt maar bou nie finale speletjie nie. Keuse 1/3 skep WebCanvas-artefak via API, verifieer en open dit. Herhaal na elke uitgevoerde keuse totdat gebruiker “stop, dankie” sê.
