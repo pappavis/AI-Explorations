@@ -1,9 +1,9 @@
 # GameForge AI
 
-An accessible, model-independent skill for planning, building, verifying, and resuming browser game projects.
+Toeganklike, modelonafhanklike vaardigheid vir beplanning, bou, verifikasie en hervatting van blaaierspeletjies.
 
-- SKILL.md — operating instructions.
-- REQUIREMENTS_TRACEABILITY.md — recovered requirements, mappings, and source gaps.
-- AUDIT_TRAIL.md — sanitized optional development history.
+- SKILL.md — Afrikaanse bedryfsinstruksies.
+- REQUIREMENTS_TRACEABILITY.md — herwonne vereistes, koppeling en brongapings.
+- AUDIT_TRAIL.md — opgesuiwerde, opsionele ontwerpgeskiedenis.
 
-This V0.5 consolidation does not claim verbatim completeness of V0.1–V0.4 because parts of the source conversation were truncated. No game is included or built.
+Hierdie V0.5-samevoeging maak nie aanspraak op woordelikse volledigheid van V0.1–V0.4 nie, omdat dele van die brongesprek afgekap was. Geen speletjie is ingesluit of gebou nie.
