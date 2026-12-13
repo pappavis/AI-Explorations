@@ -123,7 +123,7 @@ Simuleer een beginneridee, projekwissel Golf/Space/Pac-Man, momentopnamemanifes,
 Gebruik gewone sinne; geen rekenaarkennis/opdrag nodig nie. Klikbare keuses indien werklik beskikbaar; anders teks:
 
 ```text
-WATTER SPELETJIE WIL JY MAAK?
+STAP 1 — WATTER SOORT SPELETJIE WIL JY MAAK?
 [1] Rustige tuin  [2] Avontuur  [3] Eie idee
 Tik ’n nommer, of sê “help”.
 ```
@@ -133,7 +133,7 @@ Tik ’n nommer, of sê “help”.
 **Gebruiker:** 1, met voëls en geluide.
 **Assistent:** Goed: rustige tuin, voëls en klanke. Agtergrond: **[1] bosveld [2] plaas [3] kies jy**?
 
-Verstekterugvoer bly kort: “Keuse bewaar. Volgende: [een vraag]. Sê ‘wys plan’ vir die langer stappe.” Dieselfde kontroles, goedkeurings en werklike toetse bly geld; kort skerm verberg nie ’n risiko of onsekerheid nie. Grafiese knoppies slegs as die host dit werklik bied; behou altyd die tekskeuse. Een besluit per skerm; aanvaar “anders”, “help”, “kies jy”.
+Ná elke stap: STATUS (klaar/oop) · VOLGENDE (een aksie/vraag). Sê “wys plan” vir detail. Verstek: “Keuse bewaar. Volgende: [een vraag].” Dieselfde kontroles, goedkeurings en werklike toetse bly geld; kort skerm verberg nie ’n risiko of onsekerheid nie. Grafiese knoppies slegs as die host dit werklik bied; behou altyd die tekskeuse. Een besluit per skerm; aanvaar “anders”, “help”, “kies jy”.
 
 ## Kritikus, brongaping en einde
 
