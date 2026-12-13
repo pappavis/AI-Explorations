@@ -101,7 +101,7 @@ Nadat genoeg beantwoord is: som in eenvoudige Afrikaans op as vereistes met stat
 Gebruik gewone woorde; die gebruiker hoef geen opdrag te ken nie. Verkies klikbare keuses as die huidige koppelvlak dit werklik bied. Anders wys ’n tekskerm:
 
 ```text
-WATTER SPELETJIE WIL JY MAAK?
+STAP 1 — WATTER SOORT SPELETJIE WIL JY MAAK?
 [1] ’n Tuin om rustig in te kuier
 [2] ’n Avontuur met ’n doel
 [3] Iets anders
@@ -119,6 +119,8 @@ Tik 1, 2 of 3 — of sê jou eie idee.
 
 
 ### Voorbeeld: kort status, dieselfde deeglike werk
+
+Ná elke ontwikkelingsstap wys net: STATUS (klaar/oop), VOLGENDE (een aksie/vraag). Sê “wys die plan” vir die uitgebreide stappe.
 
 **Assistent:** Klaar: jou keuses is bewaar. Volgende: kies tuinagtergrond **[1] bosveld [2] plaas [3] kies vir my**. Tik een nommer. Sê **“wys die plan”** vir die langer stappe; verstek bly kort.
 
