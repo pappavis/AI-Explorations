@@ -39,12 +39,12 @@ Vaardigheid erken die idee en vra oor nootkeuse/kaart, instrument, toestel, toes
 
 ## 5. Finale keuse ná voltooiing
 
-Eers nadat bou/verifikasie klaar en die WebCanvas-artefak gereed is, vra:
+Nadat vereistes, volledige prompt en tegniese ontwerp klaar is, net voor die finale WebCanvas-app gebou word, vra:
 ~~~text
 GEREED IN WEBCANVAS. Wat nou?
-[1] Open/speel
-[2] Genereer/wys die volledige prompt
+[1] Bou/open/speel
+[2] Wys volledige prompt
 [3] Albei
 Sê “stop, dankie” om klaar te maak.
 ~~~
-Voer keuse uit en vra weer ná die aksie totdat gebruiker stop sê. Noem net aflaai/deelstappe wat in die werklike UI bevestig is.
+Bou finale artefak eers by keuse 1/3. Keuse 2 wys slegs die prompt. Ná elke aksie vra weer tot gebruiker stop sê. Noem net aflaai/deelstappe wat in die werklike UI bevestig is.
