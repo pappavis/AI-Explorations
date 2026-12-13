@@ -13,7 +13,7 @@
 
 ## Verifikasie van promptvariante
 - `SKILL.md` is die uitgebreide Frontier-uitgawe.
-- `SKILL_LIGHT.md` is die kompakte kleinmodel-uitgawe.
+- `../gameforge-ai-light/SKILL.md` is die kompakte kleinmodel-uitgawe.
 - Elke uitgawe is selfstandig: opstart, modus, onderhoud, tegnologie, projekbestuur, verwysingsprojek, geheue, toetsing, dry-run en kritikus is in elkeen.
 - Frontier is vir ’n groot model as uitvoeringsteiken; dit beweer nie dat modelkeuse outomaties infrastruktuur opspoor nie.
 - Light is vir ’n klein plaaslike/aflyn model en stel taakverdeling, beperkte konteks en konkrete stop-/hervatstappe voor.
@@ -75,3 +75,16 @@ Kontrolelys:
 - [ ] Exact weights inside quality score rubrics: not recovered, thus left proposed.
 
 **Reviewer conclusion:** The two drafts are materially more complete and traceable against the accessible approved source. They must be labeled a best-effort V0.6 reconstruction, not verbatim-complete historical copies. Do not remove these unresolved items in the published files.
+
+
+## V0.7-aanvulling: gebruiksvoorbeelde en kompakte koppelvlak
+- Gebruiker vereis letterlike voorbeeldinteraksies in beide modeluitgawes: herkenbare begin, keuse van spelsoort en dialoog vir iemand sonder rekenaarervaring.
+- ASCII-/geformateerde teks is die basiskoppelvlak; klikbare grafika is voorkeur slegs wanneer die host dit werklik bied. Teksalternatief bly beskikbaar.
+- Verstekterugvoer is kort en bevat status plus een volgende vraag. Die gebruiker kan ’n langer plan/verslag vra. Die ontwikkelingsfases, inhoudelike vrae, goedkeurings en toetsproses word nie daardeur verkort nie.
+- Frontier-voorbeeldafdeling: ## 3.1? (inserted before section 4, title “Voorbeeldgesprek: begin, kies en hou dit lig”). Light-voorbeeldafdeling: “Voorbeeldinteraksies (praktiese begin)”.
+- Finale telling Frontier: 26974/30.000; Light: 14874/15.000 karakters.
+
+## V0.7-aanvulling: Ouma Miems-geval oudit
+- Frontier verwys na AUDIT_TRAIL.md as uitgebreide, leesbare oudit met historiese GameForge-ontwikkeling en beskikbare Ouma Miems-projekverslag.
+- Ouma-geval is beperk tot die beskikbare finale ChatGPT-beurt: die oorspronklike aanhangsel is nie teruggegee nie. Oudit skei finale-assistentverslag, gebruiker se latere terugvertelling en onbekende besonderhede; dit beweer nie dat die oorspronklike lêer of toetse hier herhaal is nie.
+- Persoonlike besonderhede is uit die publieke oudit weggelaat. Die oorspronklike klets/aanhangsel bly die private bron.
