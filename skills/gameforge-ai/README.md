@@ -1,12 +1,13 @@
-# GameForge AI — V0.8 dual edition
+# GameForge AI — V0.9
 
-Gebruik per sessie een selfstandige prompt:
+Laai per sessie een prompt:
+- [Frontier](SKILL.md): 60 000-karakter maksimum, uitgebreide modeluitgawe.
+- [Light](../gameforge-ai-light/SKILL.md): 30 000-karakter maksimum, klein/plaaslike model.
 
-- [Frontier-uitgawe](SKILL.md): groot frontiermodel; 28.525 karakters (maksimum 30.000).
-- [Light-uitgawe](../gameforge-ai-light/SKILL.md): klein plaaslike/aflynmodel; 14.879 karakters (maksimum 15.000).
+Die finale webproduk moet as ’n werkende WebCanvas-toepassing deur die host se werklike API gelewer word. HTML-kode mag intern gebruik word, maar is nie finale aflewering nie. Lees die [WebCanvas-afleweringsreël](WEB_CANVAS_DELIVERY.md).
 
-Albei bevat beginner-voorbeeldgesprekke, ASCII-keuses, kort stapstatus en ’n opsionele langer plan. Die finale webproduk moet as ’n werkende WebCanvas-toepassing deur die werklike host se API verskyn; rou HTML/codeblocks/kopieer-plak is nie aflewering nie. Verifieer die toepassing, bied bevestigde aflaai-/deelstappe en stop met ’n duidelike hindernis as die API ontbreek. Die volledige onderhoud en bouproses bly behoue.
+Hierdie vouer is ook ’n leesbare promptverwysingsbiblioteek: [indeks](PROMPT_LIBRARY.md), [voorbeeldgebruiker-opdragte](EXAMPLE_PROMPTS.md), [voorbeeldgegenereerde speletjie-prompts](EXAMPLE_GENERATED_GAME_PROMPT.md), [opsionele spelkenmerke](GAME_FEATURES_GUIDE.md), [MIDI-spesifikasie](MIDI_SUPPORT_SPEC.md), [ouditspoor](AUDIT_TRAIL.md) en [vereistenaspeurbaarheid](REQUIREMENTS_TRACEABILITY.md).
 
-Sien [vereistenaspeurbaarheid](REQUIREMENTS_TRACEABILITY.md) en die [uitgebreide ontwikkelingsoudit](AUDIT_TRAIL.md). Die oudit dokumenteer die GameForge-idee en die beskikbare verslag oor Ouma Miems se Bosveld- & Plaastuin. Dit merk ontbrekende bronmateriaal en toetsgapings; dit beweer nie woordelikse of onafhanklike bevestiging waar dit nie beskikbaar is nie.
+Lewens, top-10-tellings, credits en MIDI is opsioneel en moet vir elke projek gevra word. Plaaslike top-10-berging is beste poging en mag nie spel blokkeer nie. Die finale keusemenu (speel, volledige prompt, albei) word ná tegniese werk herhaal totdat die gebruiker stop sê.
 
-Bronbeperking: die herwonne GameForge-gesprek sny V0.2 af en bevat nie die finale V0.1-meesterteks nie. Geen woordelikse historiese volledigheid word beweer nie. Hierdie prompt-herstel het nie ’n speletjie gebou of hertoets nie.
+Geen woordelikse V0.1–V0.4-volledigheid word beweer waar bronbeurte ontbreek nie. Die Ouma Miems-oudit onderskei finale verslag, gebruikerterugvoer en onbekendes. Geen speletjie is vir hierdie skill-opdatering gebou of hertoets nie.
