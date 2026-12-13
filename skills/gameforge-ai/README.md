@@ -1,9 +1,12 @@
-# GameForge AI
+# GameForge AI — V0.6 dual edition
 
-Toeganklike, modelonafhanklike vaardigheid vir beplanning, bou, verifikasie en hervatting van blaaierspeletjies.
+Kies en laai net een promptweergawe per sessie:
 
-- SKILL.md — Afrikaanse bedryfsinstruksies.
-- REQUIREMENTS_TRACEABILITY.md — herwonne vereistes, koppeling en brongapings.
-- AUDIT_TRAIL.md — opgesuiwerde, opsionele ontwerpgeskiedenis.
+- `SKILL.md` — Frontier-uitgawe vir groot-frontiermodelle en langer konteks. Maksimum 30.000 karakters.
+- `SKILL_LIGHT.md` — Light-uitgawe vir klein plaaslike/aflynmodelle en beperkte konteks. Maksimum 15.000 karakters.
 
-Hierdie V0.5-samevoeging maak nie aanspraak op woordelikse volledigheid van V0.1–V0.4 nie, omdat dele van die brongesprek afgekap was. Geen speletjie is ingesluit of gebou nie.
+Beide is selfstandige Afrikaanse prompts met dieselfde vereistekern: aanvangsroetes, Beginner/Ervare/Outonoom-modusse, begeleide onderhoud, 2D/2.5D/3D tegnologiekeuse, oorspronklike verwysingspeletjie, modelprivaatheid, projekisolering, hervatbare geheue, oudit, toetsing, kritikus en droë lopie. Die Light-uitgawe verkort redenasielas maar skrap nie vereistefamilies nie.
+
+Die bereikbare bron is onvolledig: volle V0.1 en die einde van V0.2 ontbreek. Hierdie weergawe maak dus nie aanspraak op woordelikse geskiedenisvolledigheid nie. Sien `REQUIREMENTS_TRACEABILITY.md` en die opgesuiwerde `AUDIT_TRAIL.md`.
+
+Geen speletjie word met die promptontwerp gebou nie.
