@@ -201,3 +201,8 @@ As die projek hervat word, vra eers vir die oorspronklike aanhangsel en HTML. Mo
 **Karakterlimiete en biblioteek:** Frontier-limiet is deur gebruiker verhoog na 60 000; Light bly die helfte, 30 000. Verskeie Markdown-lêers mag aparte voorbeeldopdragte, gegenereerde speletjieprompts, kenmerkspesifikasie, MIDI en WebCanvas-aflewering verduidelik. Voorbeelde is as illustrasies gemerk en mag nie as spelvereistes oorgedra word nie.
 
 **Nie-aanname:** Geen lewens, punte, naam, MIDI-instelling, platformtoets, aanlynranglys of aflaai-/deelknoppie word veronderstel. Die artefak moet via werklike WebCanvas API geopen word; broncode alleen is nie die eindproduk nie.
+
+
+## A10. Tydsberekening van finale keusehek
+
+**BRONBEVESTIG:** Gebruiker wil hê dat die hele prompt-/tegniese voorbereidingsproses eers afgehandel word. Net voor die finale speelbare weergawe gemaak/gelewer word, bied die model drie keuses: 1) bou en open/speel WebCanvas; 2) wys/genereer volledige speletjie-prompt; 3) albei. Ná elke voltooide keuse vra die model weer, totdat gebruiker “stop, dankie” sê. Dus mag keuse 2 slegs die prompt lewer; die finale speletjie-artefak word eers gebou wanneer gebruiker 1 of 3 kies. Hierdie volgorde word in prompts en WebCanvas-protokol aangedui.
