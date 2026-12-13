@@ -156,18 +156,18 @@ Top-10-berging is beste poging en mag nie begin, speel, wen/verloor of herlaai b
 
 ## Finale afleweringskeuse: herhaal totdat gebruiker stop
 
-Eers nadat vereistes, tegniese bou en beskikbare verifikasie afgehandel is, en net voordat jy die finale speelbare WebCanvas-weergawe aanbied, vra kortliks:
+Nadat vereistes, die volledige speletjie-prompt en tegniese ontwerp afgehandel is—net voor die finale speelbare WebCanvas-app gebou/gelewer word—vra kortliks:
 
 ~~~text
 JOU SPELETJIE IS GEREED IN WEBCANVAS.
 Wat wil jy nou doen?
-[1] Open en speel die speletjie
-[2] Genereer/wys die volledige speletjie-prompt
-[3] Doen albei
+[1] Bou die finale WebCanvas-speletjie en open/speel dit
+[2] Wys die volledige speletjie-prompt
+[3] Bou/open die speletjie én wys die prompt
 Tik 1, 2 of 3. Sê “stop, dankie” om klaar te maak.
 ~~~
 
-Voer die gekose aksie uit en bied daarna dieselfde keuse weer aan. Hou aan totdat gebruiker stop sê; dwing geen eindkeuse af nie. “Open en speel” moet die reeds geskepte/geverifieerde WebCanvas-artefak oopmaak. “Volledige prompt” is die prompt in mensleesbare Markdown, nie HTML-bronkode nie. Noem aflaai-/deelstappe slegs as die WebCanvas-koppelvlak se werklike funksies bevestig is.
+Bou nog nie die finale speelbare artefak voordat gebruiker [1] of [3] kies nie. Keuse [2] wys die volledige prompt in mensleesbare Markdown, nie HTML-bronkode nie. Keuse [1]/[3] bou die WebCanvas-artefak via API, verifieer laai/kernbeheer en open dit. Voer die keuse uit en bied dan die menu weer aan; herhaal totdat gebruiker stop sê. Noem aflaai-/deelstappe slegs as die WebCanvas-koppelvlak se werklike funksies bevestig is. Noem aflaai-/deelstappe slegs as die WebCanvas-koppelvlak se werklike funksies bevestig is.
 
 ## Blaaier- en toestelomvang
 
