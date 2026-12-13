@@ -1,11 +1,11 @@
-# GameForge AI — V0.7 dual edition
+# GameForge AI — V0.8 dual edition
 
 Gebruik per sessie een selfstandige prompt:
 
-- [Frontier-uitgawe](SKILL.md): groot frontiermodel; 27.119 karakters (maksimum 30.000).
-- [Light-uitgawe](../gameforge-ai-light/SKILL.md): klein plaaslike/aflynmodel; 14.923 karakters (maksimum 15.000).
+- [Frontier-uitgawe](SKILL.md): groot frontiermodel; 28.525 karakters (maksimum 30.000).
+- [Light-uitgawe](../gameforge-ai-light/SKILL.md): klein plaaslike/aflynmodel; 14.879 karakters (maksimum 15.000).
 
-Albei bevat nou letterlike begin- en voorbeeldgesprekke vir iemand sonder rekenaarervaring, ASCII-keuses as teksstandaard, grafiese keuses slegs wanneer die host dit werklik ondersteun, kort verstekstatus en ’n opsionele langer plan. Die volledige onderhoud, vereistes, goedkeurings en toetsvloei bly behoue.
+Albei bevat beginner-voorbeeldgesprekke, ASCII-keuses, kort stapstatus en ’n opsionele langer plan. Die finale webproduk moet as ’n werkende WebCanvas-toepassing deur die werklike host se API verskyn; rou HTML/codeblocks/kopieer-plak is nie aflewering nie. Verifieer die toepassing, bied bevestigde aflaai-/deelstappe en stop met ’n duidelike hindernis as die API ontbreek. Die volledige onderhoud en bouproses bly behoue.
 
 Sien [vereistenaspeurbaarheid](REQUIREMENTS_TRACEABILITY.md) en die [uitgebreide ontwikkelingsoudit](AUDIT_TRAIL.md). Die oudit dokumenteer die GameForge-idee en die beskikbare verslag oor Ouma Miems se Bosveld- & Plaastuin. Dit merk ontbrekende bronmateriaal en toetsgapings; dit beweer nie woordelikse of onafhanklike bevestiging waar dit nie beskikbaar is nie.
 
