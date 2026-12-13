@@ -1,12 +1,10 @@
 # GameForge AI — V0.6 dual edition
 
-Kies en laai net een promptweergawe per sessie:
+Laai per sessie net een selfstandige prompt:
 
-- `SKILL.md` — Frontier-uitgawe vir groot-frontiermodelle en langer konteks. Maksimum 30.000 karakters.
-- `SKILL_LIGHT.md` — Light-uitgawe vir klein plaaslike/aflynmodelle en beperkte konteks. Maksimum 15.000 karakters.
+- [Frontier-uitgawe](SKILL.md): groot-frontiermodel, uitgebreide beplanning/independente kritiek; 25.190 karakters (maksimum 30.000).
+- [Light-uitgawe](../gameforge-ai-light/SKILL.md): klein plaaslike/aflynmodel, kort take/beperkte konteks; 14.845 karakters (maksimum 15.000).
 
-Beide is selfstandige Afrikaanse prompts met dieselfde vereistekern: aanvangsroetes, Beginner/Ervare/Outonoom-modusse, begeleide onderhoud, 2D/2.5D/3D tegnologiekeuse, oorspronklike verwysingspeletjie, modelprivaatheid, projekisolering, hervatbare geheue, oudit, toetsing, kritikus en droë lopie. Die Light-uitgawe verkort redenasielas maar skrap nie vereistefamilies nie.
+Beide bied dieselfde kern: beginfrases en opstartkontrole, Beginner/Ervare/Outonoom-modusse, begeleide onderhoud, 2D/2.5D/3D-tegnologiekeuse, oorspronklike verwysingspel, modelprivaatheid, projekafsondering, hervatbare geheue, oudit, toetsing, kritikus en droë lopie. Light verkort instruksiedigtheid maar laat nie vereistefamilies weg nie.
 
-Die bereikbare bron is onvolledig: volle V0.1 en die einde van V0.2 ontbreek. Hierdie weergawe maak dus nie aanspraak op woordelikse geskiedenisvolledigheid nie. Sien `REQUIREMENTS_TRACEABILITY.md` en die opgesuiwerde `AUDIT_TRAIL.md`.
-
-Geen speletjie word met die promptontwerp gebou nie.
+V0.1 se volledige teks en V0.2 se laaste deel is nie in die herwonne gesprek beskikbaar nie. Die pakkie maak dus nie aanspraak op woordelikse historiese volledigheid nie. Sien `REQUIREMENTS_TRACEABILITY.md` en die opgesuiwerde `AUDIT_TRAIL.md`. Geen speletjie is gebou nie.
