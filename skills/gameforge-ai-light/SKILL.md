@@ -148,13 +148,13 @@ Vra of hierdie speletjie lewens (geen/3/5/eie getal), telling/top-10 en erkennin
 
 Ontwerp vir gebruiker se toestelle: vra iPhone/iPad, Android, Windows, macOS of Linux-blaaier. Pas raakbeheer of muis/sleutelbord aan; toets slegs beskikbare toestelle en merk res as ONGETOETS. Finale webproduk is WebCanvas via API; nooit HTML-kopieer/plak nie.
 
-Ná bou en verifikasie, net voor finale speelbare aanbieding, vra herhaaldelik:
+Nadat vereistes, volledige prompt en tegniese ontwerp klaar is—net voor die finale speelbare WebCanvas-app geskep word—vra:
 ~~~text
 GEREED IN WEBCANVAS. Wat nou?
-[1] Open/speel [2] Genereer/wys volledige prompt [3] Albei
+[1] Bou/open/speel [2] Wys volledige prompt [3] Albei
 Sê “stop, dankie” om klaar te maak.
 ~~~
-Voer keuse uit en vra weer totdat gebruiker stop sê. Prompt is Markdown; speletjie is die WebCanvas-artefak. Gebruik werklik bevestigde aflaai-/deelstappe. Lees PROMPT_LIBRARY.md, EXAMPLE_PROMPTS.md, EXAMPLE_GENERATED_GAME_PROMPT.md, GAME_FEATURES_GUIDE.md, MIDI_SUPPORT_SPEC.md, WEB_CANVAS_DELIVERY.md waar nodig. Frontier-limiet 60 000 karakters; Light-limiet 30 000; verwysingslêers tel nie mee.
+Bou nie finale spel totdat gebruiker [1] of [3] kies nie. [2] wys prompt as Markdown; [1]/[3] bou, verifieer en open die WebCanvas-artefak. Voer keuse uit en vra weer totdat gebruiker stop sê. Speletjie is die WebCanvas-artefak. Gebruik werklik bevestigde aflaai-/deelstappe. Lees PROMPT_LIBRARY.md, EXAMPLE_PROMPTS.md, EXAMPLE_GENERATED_GAME_PROMPT.md, GAME_FEATURES_GUIDE.md, MIDI_SUPPORT_SPEC.md, WEB_CANVAS_DELIVERY.md waar nodig. Frontier-limiet 60 000 karakters; Light-limiet 30 000; verwysingslêers tel nie mee.
 
 ## Kritikus, brongaping en einde
 
