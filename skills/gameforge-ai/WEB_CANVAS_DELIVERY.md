@@ -7,11 +7,12 @@ Vir enige gevraagde webspeletjie/-toepassing is die finale produk ’n oopmaakba
 
 ## Werkvloei
 1. Kontroleer dat die host/API werklik beskikbaar is en wat dit kan skep, wys, deel of aflaai. Moenie API of browserfunksies aflei uit ’n algemene HTML-koppelvlak nie.
-2. Implementeer met toepaslike interne tegnologie. Gebruik Canvas/WebCanvas API om artefak in app te skep/by te werk; moenie net bron as teks teruggee nie.
-3. Maak artefak in WebCanvas oop/voorbeskou. Verifieer laai, kernbeheer en kernspeellus in die app. Registreer presies watter toetse uitgevoer is.
-4. Verifieer teikenblaaiers/-toestelle wat regtig beskikbaar is. Rapporteer res as ONGETOETS.
-5. Gee gebruiker die WebCanvas-artefak self. Gee gewone taalstappe vir aflaai/uitvoer/deel volgens knoppies of funksies wat in die werklike UI waargeneem is.
-6. As API ontbreek, geweier word of geen bruikbare app lewer nie, noem die konkrete blokkade en vra vir host/API toegang. Moenie rou HTML as stille plaasvervanger bied of “klaar” beweer nie.
+2. Voltooi vereistes, genereer die volledige speletjie-prompt en sluit die tegniese ontwerp af.
+3. Net voor finale speelbare app geskep word, vra keuse: (1) bou/open/speel, (2) wys volledige prompt, (3) albei. Keuse 2 wys prompt maar bou nie finale speletjie nie; bou slegs ná keuse 1/3.
+4. By 1/3 implementeer met toepaslike interne tegnologie. Gebruik Canvas/WebCanvas API om app-artefak te skep; moenie bron as teks teruggee nie.
+5. Open/voorbeskou artefak. Verifieer laai, kernbeheer/speellus en beskikbare teikenblaaiers/-toestelle. Rapporteer wat ONGETOETS is.
+6. Gee gebruiker die WebCanvas-artefak; gee gewone aflaai-/deelstappe volgens funksies wat werklik in UI waargeneem is. Herhaal keusemenu ná elke aksie tot gebruiker stop sê.
+7. As API ontbreek/geweier word, noem konkrete blokkade en vra vir host/API-toegang. Moenie rou HTML as plaasvervanger lewer of “klaar” beweer nie.
 
 ## Voltooiingsverslag
 Merk apart: artefak geskep/open; kernspeellus werklik nagegaan; aflaai-/deelknoppies bestaan en getoets; toestelle/blaaiers getoets; ontoeganklike/ongetoetste dele. ’n Skakel, preview, export of share word nie as sukses bevestig tensy waargeneem nie.
