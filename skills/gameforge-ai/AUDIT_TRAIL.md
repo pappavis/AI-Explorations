@@ -1,23 +1,175 @@
-# Ontwikkelingsoudit — GameForge AI V0.6
+# GameForge AI — ontwikkelingsoudit en Ouma Miems-geval
 
+**Weergawe:** V0.7-aanvulling by Frontier  
 **Datum:** 13 Desember 2026  
-**Private bron:** ChatGPT-gesprek “Vertaal na Afrikaans”, ID `6b1e7f40-2250-83ed-a512-d60abcc29853`.  
-**Publieke vorm:** opgesuiwerde samenvatting; geen private gespreksteleks, persoonlike gesprekbesonderhede of screenshots gepubliseer nie.
+**Doel:** Bewaar die beskikbare geskiedenis van (A) die GameForge AI-idee en skillontwikkeling en (B) die interaktiewe tuin as gebruiksgeval.  
+**Privaatheid:** Die openbare oudit gebruik slegs die projeknaam “Ouma Miems se Bosveld- & Plaastuin”. Persoonlike besonderhede uit bronklets is uitgelaat. Oorspronklike bronklets en aanhangsel bly privaat.
 
-## Ontwerpvolgorde
-- Oorspronklike konsep: Afrikaanse meesterprompt vir ’n oorspronklike 3D-onttrekkingskietspeletjie; die gesprek is ontwerpwerk, nie die versoek om nou die speletjie te bou nie.
-- V0.1-uittreksel en nagegane beelde: donker 3D bo-aansig; enkelspeler teen rekenaarvyande in V1 en veelspeler later; risiko/beloning, skuilplek, buit; ultra-gore soos Kill Bill/Crazy 88 met bloed op/in omgewings en ledemaatverlies; ingebedde enkel-HTML, drie tale, mobiele beheer, oop bates en toetsing. Die volle V0.1-teks bly onbeskikbaar.
-- V0.2: generiese vaardigheid vir 2D/2.5D/3D; eenvoudige aanvang; onderhoud vir beginners; ontwerp vir ’n klein/offline model; ontwikkelingsmodi en siklus.
-- V0.3: die gebruiker noem plaaslike model “Preo 1”; assistentvoorstel noem Phi-4-mini, dus bly die presiese model onopgelos. Plaaslik-eerste modelkeuse met Frontier-terugval/hibriditeit met toestemming; vermoë-inspeksie; permanente geheue, oudit, hervatting en modelhandoff; gehalte-indekse en oorlewingstoetse.
-- V0.4: vaardigheid as kernproduk; UTT-001; progressiewe tegniese kompleksiteit; stemtoeganklikheid; professionele demonstrasie/YouTube/portefeulje; derde toeganklikheidsindeks; grondwet.
-- V0.5: multi-projekbestuur, ASCII status, PPSP met werklike lêers, aparte private/public oudit, critic en droë lopie.
-- V0.6 hersteldraft: twee selfstandige uitgawes: Frontier tot 30.000 karakters en Light tot 15.000, met dieselfde kernvereistes en ander instruksiedigtheid/taakverdeling.
+## Bewysmerkers
 
-## Korrek onderskei
-Gebruikergoedgekeurde beginsels is van assistentvoorstelle onderskei. Frontier/Light split kom uit die huidige versoek. Enjinkeuses en score-rubric detail is aanbevelings waar presiese goedgekeurde waardes nie herwin is nie. Geen speletjie is hier gebou nie. Frontier is 25.190 karakters en Light 14.845; dit val onder onderskeidelik 30.000 en 15.000. ’n Droë lopie van die vaardigheid is gesprekssimulasie, nie uitvoertoets nie. Geen toetsuitslag word as bewys aangebied nie.
+- **BRONBEVESTIG:** Direk sigbaar in beskikbare gesprek, skermbeeld, lêer of teruggeleesde GitHub-inhoud.
+- **GEBRUIKER TERUGVERTEL:** Die gebruiker se latere beskrywing; nie onafhanklik hertoets nie.
+- **UITSETVERSLAG:** Finale assistentantwoord sê dit is gedoen/geslaag; dit bewys die verslag, nie onafhanklike waarheid nie.
+- **AFGELEI:** Moontlike gevolgtrekking; nooit bevestigde vereiste of implementering nie.
+- **ONBEKEND:** Bron of bewys ontbreek. Vul dit nie met aannames nie.
 
-## Voorpublikasie-kritikus en droë lopie
-Die kontrolelys is teen die bereikbare V0.1–V0.5-bron én die drie bybeelde vergelyk. Die Frontier- en Light-lêers bevat elk: aanvangsroetes, modelvermoë/privaatheid, beginneronderhoud, 2D/2.5D/3D-tegnologie, verwysingspel, aflyn, projek-isolasie, PPSP, oudit, verifikasie, UTT-001, kwaliteitsindekse, portfolio, critic en dry-run. `/speletjie` is deur ’n gesprekssimulasie gevolg: nuwe projek → Beginner-modus → een eenvoudige genre/idee-vraag; ’n aparte wisselversoek “bewaar Ruimte, hervat Pac-Man” sou eers die aktiewe snapshot/manifes verifieer en dan net die genoemde ID oopmaak. Geen speletjie is gebou, geen kode uitgevoer en geen werklike speltoets is gedoen nie; dit is nie ’n bewese lêer-nie-muteringstoets nie.
+Waar presiese datums, tye, tussenstappe of toetsartefakte ontbreek, word dit as onbekend gelaat.
 
-## Brongapings
-Die naam GameForge AI was ’n assistentvoorstel; handelsmerkbeskikbaarheid is nie nagegaan nie. Herwinde V0.2-boodskap stop op 20.000 karakters; V0.1 se volledige prompt ontbreek; drie beskikbare skermbeelde is nagegaan; puntgewigte vir A/B/C is nie sigbaar in die bron. Raadpleeg REQUIREMENTS_TRACEABILITY.md. Hierdie gapings beteken dat woordelikse historiese volledigheid nie verklaar kan word nie.
+---
+
+# Deel A — GameForge AI
+
+## A1. Aanvangsidee en doel — 13 Desember 2026
+
+**BRONBEVESTIG:** Die gebruiker wou ’n prompt/skill ontwerp waarmee iemand sonder programmerings- of KI-ervaring ’n speletjie kan maak. ’n Ouer persoon met feitlik geen digitale kennis is as voorbeeld genoem. Die gebruiker wou die proses moontlik op YouTube wys en op GitHub publiseer, met ’n moontlike doel om werk/inkomste te skep.
+
+Dit was ’n vaardigheidsontwerptaak; die gebruiker het nie gevra om die verwysingspel in daardie gesprek te bou nie. Werk/inkomste was ’n aspirasie, nie ’n waarborg nie.
+
+## A2. Modelkeuse en voortsetting
+
+**BRONBEVESTIG:** Die gebruiker keur plaaslike/offline model eerste en frontiermodel as alternatief goed. Opstart moet modelvoorkeur vra; indien onbekend, mag plaaslik as werk-aanname dien, maar moenie uitvoering as geverifieerd voorstel nie. Gebruiker beklemtoon:
+- model vervangbaar, projekkennis permanent;
+- feite-oudit, geheuestatus en hervatbaarheid oor gesprek/modelwisseling;
+- verskeie speletjieprojekte met vaste ID’s, aparte data en hervatting;
+- ASCII-status en draagbare momentopname met werklike kode/bates, nie opsomming alleen nie;
+- kritiese review, droë lopie en duidelike onderskeid tussen simulasie en toets.
+
+**ONOPGELOSTE MODELNAAM:** Gebruiker sê “Preo 1”; ’n vroeë voorstel noem Phi-4-mini. Dit is ’n afwyking, nie ’n bevestigde keuse nie.
+
+## A3. Beginner-ervaring en tegnologie
+
+**BRONBEVESTIG:** Gewone taal, een kort vraag op ’n slag, begin sonder spesiale opdrag; gebruiker mag “besluit jy maar” sê. Modusse: Beginner, Ervare en goedgekeurde Outonome. Die gebruiker kan geen programmerings- of KI-ervaring hê nie; moontlike lees-, taal-, digitale en motoriese hindernisse moet in ag geneem word. Stem/grafika mag net aangebied word as die werklike host dit ondersteun.
+
+Tegnologie moet by genre pas: Canvas/JavaScript vir klein 2D; Phaser vir 2D-spelraamwerk; PixiJS as 2D-renderer; Three.js/Babylon.js vir ware 3D. Bates/lisensies moet nagegaan word. Werklike toetsing moet onderskei word van kode-inspeksie en gesprekssimulasie.
+
+## A4. Verwysingspelvereistes
+
+Die gebruiker se drie skermbeeldbylaes wys ’n oorspronklike 3D-bo-aansig-onttrekkingskietspeletjie, V1 enkelspeler teen rekenaarvyande en multiplayer later. Herwinbare vereistes:
+- buit in verskeie geboue; risiko/beloning; teruggebragte buit bly in ’n skuilplek/versameling;
+- menslike én robotvyande;
+- donker postapokaliptiese wetenskapfiksie, nie generiese neon nie;
+- sterk gore-inspirasie, bloedmerke, ledemaatverlies, ragdoll, impak-/pynklanke, kameraskudding, patroondoppies, drone-wrakke;
+- UI Afrikaans/Nederlands/Russies; desktop en mobiele toestelle; klank/musiek; moontlik enkele ingebedde HTML-lêer.
+Multiplayer, samewerking, prosedurele stad en uitgebreide ekonomie is later omvang. Hierdie vereistes geld slegs vir die verwysingspel.
+
+## A5. V0.5-publikasie, kritiek en regstelling
+
+**BRONBEVESTIG:** V0.5 is op GitHub gepubliseer. Die gebruiker het dit as te mager beoordeel: opstartopdragte, beginneronderhoud, 2D/2.5D/3D-tegnologiekeuse en die onderskeid tussen klein en frontiermodel was onvoldoende.
+
+V0.6 het twee selfstandige uitgawes:
+- Frontier: 25 190 karakters / maksimum 30 000.
+- Light: 14 845 karakters / maksimum 15 000.
+
+Die publikasie het ook vereistenaspeurbaarheid en gesuiwerde oudit. PR #2 is op 13 Desember 2026 saamgevoeg; merge-commit 45593078e71a9e2586205388ea9060cb81136a81. GitHub-lêers is teruggelees en lengtes stem met gerapporteerde tellings ooreen. PR het geen CI-kontroles of resensies gehad nie. Geen speletjie is vir dié promptpublikasie gebou of getoets nie.
+
+## A6. V0.7-terugvoer en verandering
+
+**BRONBEVESTIG:** Die gebruiker het beide skills onvoldoende beoordeel omdat letterlike voorbeeldinteraksies ontbreek. Die gebruiker vra nou:
+1. beginvraag met beperkte keuses;
+2. leesbare ASCII-/tekskerm as primêre alternatief; grafiese knoppies slegs as die host dit kan wys;
+3. konkrete dialoog vir iemand sonder rekenaarervaring;
+4. kort verstekterugvoer/status, maar dieselfde onderhoud, vereistes, goedkeurings en toetsproses;
+5. langer plan/verslag slegs as gebruiker dit vra.
+
+V0.7 voeg voorbeelde by beide prompts en ’n verwysing na hierdie audit. Bestaande vrae en fases bly behoue. Die Light-prompt is nagegaan teen sy 15 000-karakterlimiet.
+
+---
+
+# Deel B — Gebruikstudie: Ouma Miems se Bosveld- & Plaastuin
+
+## B1. Bron en beperking
+
+Die ChatGPT-klets “Ouma Miems se tuin” is gedateer 13 Desember 2026. Die herwonne geskiedenis bevat een gebruikerboodskap met ’n aanhangsel genaamd Geplakte tekst.txt en een finale assistentantwoord. Die aanhangsel se inhoud is nie deur die geskiedenisleser teruggegee nie. Geen volledige gesprek, stap-vir-stap werklog, HTML-bronkode, toetslog, lêerhash of video is herwin nie.
+
+Hierdie oudit kan die finale verslag dokumenteer, maar nie ontbrekende ontwerpstappe rekonstrueer nie. Dit maak nie aannames oor die aanhangsel nie en beweer nie dat HTML hier heropen of hertoets is nie.
+
+## B2. Aanvangsidee
+
+**BRONBEVESTIG:** Op 13 Desember is ’n aanhangsel ingestuur saam met die titel “OUMA MIEMS SE BOSVELD- & PLAASTUIN”.
+
+**ONBEKEND:** Die presiese aanvanklike idee, elke vereiste, voorkeure oor interaksie, illustrasies, klankkeuses en oorspronklike plan staan moontlik in die aanhangsel, maar is nie beskikbaar nie. Die titel alleen is nie genoeg om die oorspronklike vereistes volledig te rekonstrueer nie.
+
+**GEBRUIKER TERUGVERTEL:** In hierdie voortsettingsgesprek sê die gebruiker dat die tuin gewerk het, klank gehad het en goed was. Dit is gebruikersindruk, nie ’n nuwe onafhanklike toets nie.
+
+## B3. Finale produk soos beskryf
+
+**UITSETVERSLAG:** Die oorspronklike finale antwoord rapporteer ’n eerste werkende, selfstandige, Afrikaanse en offline tuinwebtoepassing, lêernaam bosveld-plaastuin.html, weergawe 1.0.0. Dit sê uitdruklik dit is nie ’n wen/verliesspeletjie nie, maar ’n plek om te kyk, luister en die natuur geniet.
+
+Die verslag noem:
+- groeiende aalwyne, petunias en sonneblomme;
+- tien getekende tuinbesoekers met wisselende besoektye: visvangertjie, bosveldduif, loerie, suikerbekkie, muisvoël, tarentaal, skilpadjie, krimpvarkie, eekhoringtjie, muishond;
+- dag/nag, oggendson, skemer, sterre en vuurvliegies;
+- sonskyn, wolke, reën, weerlig en donder;
+- klip-waterplekkie met rimpelings, badende voëls en spatsels;
+- 13 Skrifgedeeltes/oordenkings oor geloof en Johannes die Doper;
+- plant, natmaak, voëlsaad, keuse van tyd/weer en “Sit & Kyk”;
+- ’n toepassing wat offline in ’n webblaaier bedoel is om te werk.
+
+Al hierdie funksies kom uit die finale verslag; kodebewys is nie beskikbaar nie.
+
+## B4. Klank
+
+**UITSETVERSLAG:** Finale toetsopsomming meld klankaktivering in Chromium as geslaag en sê ’n gebruiker moet eers tik om klank te aktiveer.
+
+**Bewysgrens:** Geen klanklêer, opname, toesteltoets of browserlog is beskikbaar nie. Die verslag meld uitdruklik dat natuurlike getrouheid van dierbewegings en klanke nie volledig geverifieer is nie. “Klankaktivering geslaag” is die status van die oorspronklike verslag, nie ’n toets wat hierdie audit herhaal het nie.
+
+## B5. Toetsverslag
+
+Die oorspronklike finale antwoord meld as geslaag:
+1. JavaScript-sintaksis;
+2. offline-blaaiertoets;
+3. onmiddellike tuintekening;
+4. skerm 390 × 844;
+5. klankaktivering in Chromium;
+6. tuinboekie/erkennings;
+7. plant-, water- en saadknoppies;
+8. “Sit & Kyk”-modus;
+9. geen ongevangde JavaScript-foute tydens kort toets nie.
+
+Dit meld as uitstaande:
+- werklike iPhone Safari-toets;
+- 24-uur-uithouvermoëtoets;
+- volledige natuurlikheid van dierbewegings en klank.
+
+Volgens die verslag het toetsomgewing direkte plaaslike lêernavigasie geblokkeer; HTML is met netwerk afgeskakel in Chromium getoets. Dit waarsku dat Apple Files/WhatsApp-voorskou moontlik nie JavaScript uitvoer nie, iOS nie animasie met geslote skerm waarborg nie, en animasies/klanke vereenvoudigde eerste weergawes is. Ollama-koppeling is uitgelaat om netwerkafhanklikheid te vermy.
+
+Hierdie audit het nie die Chromium-toetse herhaal nie. Die akkurate formulering is “finale verslag meld geslaag”, nie “hierdie audit het geslaag” nie.
+
+## B6. Aflewering en einde-status
+
+Finale antwoord: bosveld-plaastuin.html, weergawe 1.0.0, uitgawekode 7c41e9b2; ’n sandbox-aflaaiskakel was in die oorspronklike antwoord.
+
+Geen SHA-256, Git-commit, argief, permanente plaaslike pad of huidige aflaaibaarheid is bevestig nie. Die oorspronklike verslag se einde-status: **gereed vir praktiese gebruikstoetsing, maar nie finale tegniese goedkeuring nie**. Dit het kort Chromium-toetse as geslaag gerapporteer, maar iPhone, langduur en natuurgetrouheid as oop gelaat.
+
+Die gebruiker se latere goeie indruk en formele oop toetse kan albei waar wees: dit kon vir die gebruiker werk terwyl sekere tegniese toetse uitstaande gebly het.
+
+## B7. Momentopname van bekende status
+
+| Veld | Bekende rekord | Bewysstatus |
+|---|---|---|
+| Projeknaam | Ouma Miems se Bosveld- & Plaastuin | Bronbevestig |
+| Tipe | Rustige interaktiewe tuin; nie wen/verlies nie | Finale verslag |
+| Datum/weerg. | 13 Desember 2026 / 1.0.0 | Finale verslag |
+| Uitgawekode | 7c41e9b2 | Finale verslag |
+| Lêernaam | bosveld-plaastuin.html | Finale verslag |
+| Aanvanklike detailvereistes | In aanhangsel waarvan inhoud ontbreek | Onbekend |
+| Bronkode, bates, hashes | Nie herwin nie | Onbekend |
+| Klank | Chromium-aktivering as geslaag gerapporteer; natuurlikheid oop | Gerapporteer/gedeeltelik |
+| iPhone Safari | Uitstaande volgens verslag | Oop |
+| 24-uur-toets | Uitstaande volgens verslag | Oop |
+| Formele goedkeuring | Gereed vir praktiese toetsing; nie finaal goedgekeur nie | Finale verslag |
+| Gebruikersindruk | Gebruiker sê dit het gewerk, klank was daar, resultaat goed | Gebruikerterugvertel |
+
+As die projek hervat word, vra eers vir die oorspronklike aanhangsel en HTML. Moenie hierdie audit as plaasvervanger vir bronvereistes/lêers gebruik nie. Leg die huidige lêeridentiteit vas; vra gebruiker se oorblywende doel; voer elke oop toets uit of merk dit as nie uitgevoer.
+
+---
+
+# Reëls vir voortgesette ouditering
+
+1. Hou oorspronklike private gesprekke/aanhangsels apart van publieke skill-lêers.
+2. Publieke audit moet die projek verstaanbaar maak sonder onnodige persoonlike data.
+3. Hierdie narratiewe audit is nie die kode, bates of PPSP-argief nie.
+4. Nuwe inskrywing: datum/tyd en tydsone, projek-ID, weergawe/commit, handeling, bron, bewys, uitslag, oop foute, volgende stap.
+5. Merk elke bewering: bronbevestig, gebruikerterugvertel, toetsverslag, afleiding of onbekend.
+6. Noem ’n toets geslaag net as dit werklik uitgevoer is en die resultaat bewaar is. Simulasie is nie toets nie.
+7. Moenie ontbrekende geskiedenis as feit herskep nie. Voeg nuut ontdekte bronne as gedateerde addendum by en beskryf watter onsekerheid opgelos is.

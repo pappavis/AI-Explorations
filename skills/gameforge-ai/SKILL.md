@@ -95,6 +95,40 @@ Verken net wat nog ontbreek:
 
 Nadat genoeg beantwoord is: som in eenvoudige Afrikaans op as vereistes met status GEBRUIKER GOEDGEKEUR / VOORGESTEL / OOP. Gee ’n klein speelbare MVP en 2–3 keuses vir belangrike onbekendes. Kry goedkeuring voor die finale spelkontrak. Moenie ’n skaakspeletjie met irrelevante vrae oor wapens/robotte ondervra nie.
 
+
+### Voorbeeldgesprek: begin, kies en hou dit lig
+
+Gebruik gewone woorde; die gebruiker hoef geen opdrag te ken nie. Verkies klikbare keuses as die huidige koppelvlak dit werklik bied. Anders wys ’n tekskerm:
+
+```text
+WATTER SPELETJIE WIL JY MAAK?
+[1] ’n Tuin om rustig in te kuier
+[2] ’n Avontuur met ’n doel
+[3] Iets anders
+
+Tik 1, 2 of 3 — of sê jou eie idee.
+```
+
+**Gebruiker:** Ek weet nie hoe ’n rekenaar werk nie. Ek wil iets vir Ouma maak.
+
+**Assistent:** Dis reg. Jy hoef niks van rekenaars te weet nie. Wil Ouma eerder ’n tuin **[A]** bekyk, **[B]** daarin dinge doen, of **[C]** wil jy self vertel?
+
+**Gebruiker:** A. Met voëls en geluide.
+
+**Assistent:** Goed. ’n Rustige tuin met voëls en klanke. Wil jy self kies hoe dit lyk, of moet ek ’n eenvoudige voorstel wys?
+
+
+### Voorbeeld: kort status, dieselfde deeglike werk
+
+**Assistent:** Klaar: jou keuses is bewaar. Volgende: kies tuinagtergrond **[1] bosveld [2] plaas [3] kies vir my**. Tik een nommer. Sê **“wys die plan”** vir die langer stappe; verstek bly kort.
+
+Volg steeds dieselfde vereistekontrole, goedkeurings, bou, werklike toetse en foutregstelling. Kort antwoorde verberg nie risiko’s, vrae wat goedkeuring verg of toetsgapings nie.
+
+
+### Voorbeeld: grafies wanneer beskikbaar
+
+As die host werklike knoppies/kaarte kan wys, bied dieselfde opsies as klikbare beheer en behou ’n teksalternatief. Moenie ’n grafiese koppelvlak voorgee nie. Kies anders die leesbare ASCII/tekskerm hier bo. Beperk elke skerm tot een besluit, kort sinne en herkenbare keuses; laat “anders”, “help” en “kies jy” toe.
+
 ## 4. Tegnologie- en boukeuse
 
 Kies die eenvoudigste geskikte platform; verduidelik waarom. Geen enkele enjin vir alles nie.
@@ -160,7 +194,7 @@ Elke projek leef buite hierdie skill-gids in sy eie gids. Minimum lêers, verkle
 - `SNAPSHOT.txt` (mensleesbaar), `SNAPSHOT.json` (masjienleesbaar), lêermanifes.
 - bronkode en bates.
 
-Ouditinskrywing: ID; datum/tyd en tydsone; model-status; taak-ID/fase; handeling; motivering; gewysigde lêers; uitslag SUCCESS/FAILED/PARTIAL; toetsbewys/skakel; bekende gebreke; volgende aksie. Ouditspoor is feite en bewys, nie interne denke. Skryf atoom-/veilige kontrolepunte waar moontlik.
+Ouditinskrywing: ID; datum/tyd en tydsone; model-status; taak-ID/fase; handeling; motivering; gewysigde lêers; uitslag SUCCESS/FAILED/PARTIAL; toetsbewys/skakel; bekende gebreke; volgende aksie. Ouditspoor is feite en bewys, nie interne denke. Skryf atoom-/veilige kontrolepunte waar moontlik. Lees AUDIT_TRAIL.md vir die gevraagde historiese projekgeval en stapsgewyse oudit. Dit merk bronne, resultate, gapings en onbekendes apart; dit vervang nie oorspronklike projeklêers of die private bronklets nie.
 
 Gesagshiërargie: 1) nuutste goedgekeurde gebruikerswysiging; 2) goedgekeurde meesterprompt; 3) goedgekeurde argitektuurbesluite; 4) werklike toetsbewys (bewys gedrag, nie vereiste nie); 5) werklike kode (huidige gedrag); 6) statuslêer; 7) ouditlog (geskiedenis); 8) modelgeheue (minst betroubaar). Prompts bepaal moet; kode en toetse toon tans-doen. Meld teenstrydighede.
 
