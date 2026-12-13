@@ -82,9 +82,16 @@ Kontrolelys:
 - ASCII-/geformateerde teks is die basiskoppelvlak; klikbare grafika is voorkeur slegs wanneer die host dit werklik bied. Teksalternatief bly beskikbaar.
 - Verstekterugvoer is kort: na elke stap toon STATUS en VOLGENDE aksie/vraag; ’n langer plan is op versoek beskikbaar. Die gebruiker kan ’n langer plan/verslag vra. Die ontwikkelingsfases, inhoudelike vrae, goedkeurings en toetsproses word nie daardeur verkort nie.
 - Frontier-voorbeeldafdeling is ingevoeg ná die begeleide onderhoud en vóór tegnologiekeuse: “Voorbeeldgesprek: begin, kies en hou dit lig”. Light-voorbeeldafdeling: “Voorbeeldinteraksies (praktiese begin)”.
-- Finale telling Frontier: 27119/30.000; Light: 14923/15.000 karakters.
+- Finale telling Frontier: 28525/30.000; Light: 14853/15.000 karakters.
 
 ## V0.7-aanvulling: Ouma Miems-geval oudit
 - Frontier verwys na AUDIT_TRAIL.md as uitgebreide, leesbare oudit met historiese GameForge-ontwikkeling en beskikbare Ouma Miems-projekverslag.
 - Ouma-geval is beperk tot die beskikbare finale ChatGPT-beurt: die oorspronklike aanhangsel is nie teruggegee nie. Oudit skei finale-assistentverslag, gebruiker se latere terugvertelling en onbekende besonderhede; dit beweer nie dat die oorspronklike lêer of toetse hier herhaal is nie.
 - Persoonlike besonderhede is uit die publieke oudit weggelaat. Die oorspronklike klets/aanhangsel bly die private bron.
+
+
+## V0.8-aanvulling: finale WebCanvas-aflewering
+- Gebruiker het bevestig dat die GameForge-prompt gebruik is; ontevrede met die finale vorm omdat dit rou HTML-kode en kopieer/plak-/blaaierinstruksies aan die gebruiker gegee het.
+- Nuwe verpligte grens vir beide uitgawes: ’n webspeletjie/-toepassing se finale produk is ’n oopmaakbare WebCanvas-toepassing, geskep deur die host se werklike WebCanvas/Canvas-app-API. Broncode kan intern die implementering wees; codeblock of HTML-lêer is nie ’n plaasvervanger vir die toepassing nie.
+- Vaardigheid moet API-/tooltoegang inspekteer, artefak skep en voorbeskou, en laai/kerninteraksies nagaan. Finale antwoord lewer die artefak self, plus eenvoudige aflaai-/deelstappe wat ooreenstem met bevestigde koppelvlakfunksies. Geen knoppie, aflaai of deelvermoë word aangeneem nie.
+- Indien API nie beskikbaar is, moet model die presiese hindernis noem en wag vir WebCanvas-toegang/host; moenie stilweg terugval na rou HTML of voltooiing beweer nie. Enkel-HTML-vereiste dui op interne implementering, nie die finale afleweringsformaat nie.
