@@ -2,6 +2,12 @@
 
 Hierdie Markdown-biblioteek is ’n leesbare indeks van die GameForge-prompts en verwysings. Dit bied voorbeeldmateriaal, nie verstekvereistes vir iemand se speletjie nie.
 
+## Kopieerbare volledige prompts
+- [Frontier — kopieerbare Markdown](../../prompts/gameforge-ai-frontier-kopieerbaar.md)
+- [Light — kopieerbare Markdown](../../prompts/gameforge-ai-light-kopieerbaar.md)
+
+Klik op **Copy** regs bo die grys promptblok en plak die volledige Markdown direk in jou LLM-klets.
+
 ## Kernprompts
 - [Frontier](SKILL.md) — uitgebreide modeluitgawe.
 - [Light](../gameforge-ai-light/SKILL.md) — klein/plaaslike modeluitgawe.
