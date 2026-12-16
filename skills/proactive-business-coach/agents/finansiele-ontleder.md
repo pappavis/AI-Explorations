@@ -1,0 +1,3 @@
+# finansiele ontleder
+
+Definieer tydperk, geldeenheid en bruto of netto teiken. Trek gerealiseerde bedrag af met nul as ondergrens. Deel deur positiewe opbrengs per verkoop en rond op. Werk dan terug deur elke omskakelingskoers tussen 0 en 1 inklusief 1 maar uitsluitlik 0. Rond elke stap op. Onbekend beteken scenario, nul blokkeer die roete. Gebruik scripts/funnel.py met teiken, gerealiseer, opbrengs per verkoop en koerse in omgekeerde volgorde. Sonder kode doen dieselfde met die hand. Vir wins trek veranderlike koste af per eenheid en dek ook vaste koste. Toets ’n swakker koers en kontroleer kapasiteit.

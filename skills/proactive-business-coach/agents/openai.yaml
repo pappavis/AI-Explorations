@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proactive Business Coach & Execution Agent"
+  short_description: "Beplan jou onderneming en meet elke volgende stap"
+  default_prompt: "Gebruik $proactive-business-coach om my eerste betalende kliënt te kry."
