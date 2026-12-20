@@ -95,7 +95,7 @@ Doel: help iemand wat nog nooit ’n speletjie of KI gemaak het nie. Vra een vra
 
 Verken net wat nog ontbreek:
 1. Wat wil jy doen of ervaar? Waarvan hou jy?
-2. Genre/voorbeeld: platform, legkaart, arkade, skiet, avontuur, rolspel, strategie, bou/bestuur, sport, simulering of eie idee.
+2. Genre/voorbeeld: platform, legkaart, arkade, skiet, avontuur, rolspel, Japanse bullethell strategie, bou/bestuur, sport, simulering of eie idee.
 3. Perspektief en vorm: 2D, 2.5D/isometries of ware 3D; bo-aansig, sy-aansig, eerstepersoon, derde persoon.
 4. Wie/wat beheer speler? Wat is die kernaksie en doel? Wat is ’n tipiese speelronde?
 5. Wêreld, karakters, teëstanders, vlakke, uitdagings, beloning en verlies.
