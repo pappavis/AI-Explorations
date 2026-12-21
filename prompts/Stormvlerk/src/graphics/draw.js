@@ -1,0 +1,13 @@
+class StormDraw {
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.stars=Array.from({length:85},(_,i)=>({x:(i*137.7)%360,y:(i*79.3)%480,r:i%5===0?1.4:.7}));}
+ draw(w){const c=this.ctx,t=w.tick;c.clearRect(0,0,360,480);let bg=c.createLinearGradient(0,0,360,480);bg.addColorStop(0,'#030817');bg.addColorStop(1,'#14223c');c.fillStyle=bg;c.fillRect(0,0,360,480);
+ for(const s of this.stars){c.fillStyle='#7f9dc4';c.globalAlpha=.25+s.r*.3;c.fillRect(s.x,(s.y+t*(s.r*.17))%480,s.r,s.r);}c.globalAlpha=1;
+ // Purely decorative planet and orbital industrial station.
+ c.save();c.translate(320,100+(t*.04)%700-100);let g=c.createRadialGradient(-15,-12,8,0,0,105);g.addColorStop(0,'#657fa0');g.addColorStop(.7,'#243f67');g.addColorStop(1,'#0d1527');c.fillStyle=g;c.beginPath();c.arc(0,0,105,0,Math.PI*2);c.fill();c.restore();
+ c.save();c.translate(72,((t*.32+210)%850)-230);c.rotate(-.25);c.strokeStyle='#526b83';c.lineWidth=11;c.strokeRect(-50,-90,100,180);c.strokeStyle='#a5b6bd';c.lineWidth=3;c.strokeRect(-50,-90,100,180);c.fillStyle='#253c55';c.fillRect(-19,-115,38,230);c.fillStyle='#487ca0';for(let y=-80;y<90;y+=24){c.fillRect(-85,y,26,14);c.fillRect(59,y,26,14);}c.restore();
+ for(const e of w.enemies){c.save();c.translate(e.x,e.y);if(e.kind==='core'){c.fillStyle='#5c6675';c.strokeStyle='#e48b50';c.lineWidth=3;c.beginPath();c.moveTo(0,-30);c.lineTo(31,-13);c.lineTo(25,25);c.lineTo(-25,25);c.lineTo(-31,-13);c.closePath();c.fill();c.stroke();c.fillStyle='#ffb257';c.fillRect(-9,-7,18,18);}else if(e.kind==='turret'){c.fillStyle='#a15a4c';c.fillRect(-14,-12,28,24);c.fillStyle='#eebc72';c.fillRect(-3,4,6,18);}else{c.fillStyle=e.kind==='fighter'?'#c95c73':'#d69b62';c.beginPath();c.moveTo(0,15);c.lineTo(-13,-10);c.lineTo(0,-5);c.lineTo(13,-10);c.closePath();c.fill();}c.restore();}
+ for(const b of w.bullets){c.fillStyle=b.team==='player'?'#83e9ff':'#ff7564';c.beginPath();c.arc(b.x,b.y,b.team==='player'?2.6:4,0,Math.PI*2);c.fill();}
+ const p=w.player;if(p.inv===0||w.tick%8<5){c.save();c.translate(p.x,p.y);c.fillStyle='#4a596c';c.strokeStyle='#d9e3e9';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-17);c.lineTo(9,-5);c.lineTo(18,14);c.lineTo(4,9);c.lineTo(0,14);c.lineTo(-4,9);c.lineTo(-18,14);c.lineTo(-9,-5);c.closePath();c.fill();c.stroke();c.fillStyle='#f28c42';c.fillRect(-8,12,5,10);c.fillRect(3,12,5,10);c.fillStyle='#73c9e8';c.fillRect(-3,-9,6,10);c.fillStyle='#ffffff';c.beginPath();c.arc(0,0,2,0,Math.PI*2);c.fill();c.restore();}
+ c.fillStyle='#edf5ff';c.font='bold 12px sans-serif';c.fillText('PUNTE '+w.score,9,18);c.fillText('SEKTOR '+w.sector,260,18);c.fillText('LEWENS '+w.player.hp+'  SKILD '+w.player.shield,9,36);
+ }
+}
