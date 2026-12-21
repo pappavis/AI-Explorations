@@ -5,6 +5,8 @@ Hierdie pakket is **nie** die oorspronklike 0.0.2-projek nie. Die oorspronklike 
 ## Speel
 Maak `dist/Stormvlerk.html` plaaslik in 'n blaaier oop. Kies Normaal en Begin. Beweeg met pyltjies/WASD of sleep op die speelveld; Spasie vuur; P onderbreek; 1–3 kies 'n opgradering. Die ruimtestasie en planeet is dekor en kan nie skade doen nie.
 
+<img src="./graphics/Stormvlerk_visualiser.jpg">
+
 ## Bron en toetse
 Node.js 24 is gebruik. In hierdie gids: `npm run build` en `npm test`. Geen pakketaflaai of netwerk is nodig nie.
 
