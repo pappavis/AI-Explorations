@@ -6,6 +6,9 @@ Opdraggewer en kreatiewe leiding: Michiel Erasmus
 Ontwikkelingsmodus: Ervare gebruiker, outonome ontwikkeling met ChatGPT  
 Spelbasis: 0.0.2 · Deur Michiel goedgekeurde proef: 0.0.1 · Volgende beoogde mylpaal: 0.1.0
 
+<img src="./src/graphics/Stormvlerk_visualiser.jpg">
+
+
 ## 1. Jou opdrag
 
 Ontwikkel ’n oorspronklike vertikale 2.5D-ruimteskieter wat ook ná die honderdste aanvalsgolf ’n interessante keuse aan die speler bied. Die speler lees ’n patroon, kies ’n opening, stuur die trefkern daardeur, vernietig ’n prioriteitsteiken en verbeter die skip. Die vraag tydens ’n baasgeveg is byvoorbeeld of jy ’n sytoring moet afskiet om ’n veilige baan te skep, of eerder die kern moet tref voordat die volgende salvo kom.
