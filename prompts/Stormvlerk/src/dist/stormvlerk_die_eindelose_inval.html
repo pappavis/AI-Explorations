@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STORMVLERK · Die Eindelose Inval (0.1.0)</title>
+  <style>
+    /* =====================================================================
+       STORMVLERK · Die Eindelose Inval — Basis- en Uitlegstyle (Geen CDN)
+       ===================================================================== */
+    :root {
+      --bg-deep: #06090f;
+      --panel-bg: rgba(11, 17, 28, 0.92);
+      --panel-border: rgba(94, 129, 172, 0.35);
+      --accent-amber: #f59e0b;
+      --accent-cyan: #38bdf8;
+      --accent-red: #ef4444;
+      --accent-green: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #111a2b 0%, #06090f 75%);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+    }
+
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    /* Sy-panele op wye skerms (3:4 speelveld bly altyd presies dieselfde) */
+    .side-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 240px;
+      max-height: calc(100vh - 20px);
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+    }
+
+    @media (min-width: 960px) {
+      .side-panel {
+        display: flex;
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+    }
+
+    .version-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-cyan);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .stat-box.full {
+      grid-column: span 2;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-value.amber { color: var(--accent-amber); }
+    .stat-value.cyan { color: var(--accent-cyan); }
+    .stat-value.green { color: var(--accent-green); }
+
+    .control-list {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .control-list strong {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* Hoofspeelveld-houer (3:4 verhouding) */
+    #stage-wrap {
+      position: relative;
+      height: calc(100vh - 16px);
+      aspect-ratio: 3 / 4;
+      max-width: calc(100vw - 16px);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #04070d;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    @media (max-width: 600px) {
+      #app {
+        padding: 0;
+      }
+      #stage-wrap {
+        width: 100vw;
+        height: 100vh;
+        max-width: 100vw;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Kompakte mobiele/boonste HUD binne die speelveld */
+    #compact-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 6;
+      gap: 6px;
+    }
+
+    .hud-pill {
+      background: rgba(6, 10, 19, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hud-actions {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Onderste lewens-/skildbalk */
+    #bottom-hud {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Oorleggings (Titel, Pouse, Opgradering, Eindskerm) */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(4, 7, 13, 0.72) 0%, rgba(4, 7, 13, 0.88) 100%);
+      backdrop-filter: blur(4px);
+      z-index: 20;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(11, 17, 28, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .game-logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 6px 24px rgba(245, 158, 11, 0.25);
+    }
+
+    .game-sub {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-top: -6px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: -6px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .seg-btn {
+      flex: 1;
+      min-width: 72px;
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: var(--text-main);
+    }
+
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .seg-btn.amber.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.24);
+    }
+
+    /* Skepe-kieser / Mini-hangar */
+    .ship-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .ship-card {
+      padding: 6px 2px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.14s ease;
+    }
+
+    .ship-card.active {
+      border-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.15);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .ship-info {
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11px;
+      text-align: left;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #090d16;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #78350f, 0 12px 24px rgba(245, 158, 11, 0.3);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .primary-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #78350f;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Opgraderingskaarte */
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .upgrade-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+
+    .upgrade-card:hover {
+      border-color: var(--accent-amber);
+      background: rgba(30, 41, 59, 0.98);
+      transform: translateX(3px);
+    }
+
+    .upgrade-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--accent-amber);
+      color: var(--accent-amber);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .upgrade-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .upgrade-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .storage-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Linker Industriële Statuspaneel (sigbaar op wye skerms) -->
+    <aside class="side-panel">
+      <div class="panel-header">
+        <span class="brand-title">STORMVLERK</span>
+        <span class="version-badge">GF-001 · 0.1.0</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box full">
+          <div class="stat-label" data-i18n="hud.score">Telling</div>
+          <div class="stat-value amber" id="side-score">0</div>
+        </div>
+        <div class="stat-box full">
+          <div class="stat-label" data-i18n="hud.best">Rekord</div>
+          <div class="stat-value cyan" id="side-best">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="hud.sector">Sektor</div>
+          <div class="stat-value" id="side-sector">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="hud.diff">Vlak</div>
+          <div class="stat-value" style="font-size:13px;" id="side-diff">Normaal</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="hud.lives">Lewens</div>
+          <div class="stat-value green" id="side-lives">3</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="hud.shield">Skild</div>
+          <div class="stat-value cyan" id="side-shield">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="hud.spread">Spreivuur</div>
+          <div class="stat-value" id="side-spread">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="hud.rate">Vuurtempo</div>
+          <div class="stat-value" id="side-rate">1</div>
+        </div>
+      </div>
+      <div class="storage-tag">
+        <span data-i18n="storage.label">Berging:</span>
+        <span id="side-storage" style="color:#38bdf8;">Koekie</span>
+      </div>
+      <button class="secondary-btn" id="side-autofire-btn" type="button">Outo-vuur: AAN</button>
+      <button class="secondary-btn" id="side-mute-btn" type="button">Klank: AAN</button>
+    </aside>
+
+    <!-- Sentrale 3:4 Speelveld -->
+    <main id="stage-wrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Kompakte boonste HUD -->
+      <div id="compact-hud">
+        <div class="hud-pill">
+          <span style="color:#f59e0b;" id="hud-score">0</span>
+          <span style="color:#475569;">|</span>
+          <span id="hud-sector">S1</span>
+        </div>
+        <div class="hud-actions">
+          <button class="icon-btn" id="btn-autofire" type="button" title="Auto-fire">⚡</button>
+          <button class="icon-btn" id="btn-mute" type="button" title="Sound">🔊</button>
+          <button class="icon-btn" id="btn-pause" type="button" title="Pause">❚❚</button>
+        </div>
+      </div>
+
+      <!-- Kompakte onderste HUD -->
+      <div id="bottom-hud">
+        <div class="hud-pill" id="hud-vitals">♥♥♥ · ⛨ 0</div>
+        <div class="hud-pill" id="hud-weapon">W1 · R1</div>
+      </div>
+
+      <!-- TITELSKERM -->
+      <div class="overlay" id="screen-title">
+        <div class="card">
+          <div>
+            <div class="game-logo">STORMVLERK</div>
+            <div class="game-sub" data-i18n="title.sub">Die Eindelose Inval · 0.1.0</div>
+          </div>
+
+          <div class="section-label" data-i18n="title.lang">Taal</div>
+          <div class="btn-row" id="lang-row">
+            <button class="seg-btn active" data-lang="af" type="button">Afrikaans</button>
+            <button class="seg-btn" data-lang="nl" type="button">Nederlands</button>
+            <button class="seg-btn" data-lang="ru" type="button">Русский</button>
+          </div>
+
+          <div class="section-label" data-i18n="title.ship">Kies Skip (Hangar)</div>
+          <div class="ship-grid" id="ship-row"></div>
+          <div class="ship-info" id="ship-info"></div>
+
+          <div class="section-label" data-i18n="title.diff">Moeilikheid</div>
+          <div class="btn-row" id="diff-row">
+            <button class="seg-btn amber" data-diff="1" type="button" data-i18n="diff.1">Maklik</button>
+            <button class="seg-btn amber active" data-diff="2" type="button" data-i18n="diff.2">Normaal</button>
+            <button class="seg-btn amber" data-diff="3" type="button" data-i18n="diff.3">Moeilik</button>
+          </div>
+
+          <button class="primary-btn" id="btn-start" type="button" data-i18n="menu.start">Begin</button>
+
+          <div class="storage-tag">
+            <span id="title-best-label">Rekord: 0</span>
+            <span id="title-storage-label">Koekie</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- POUSESKERM -->
+      <div class="overlay hidden" id="screen-pause">
+        <div class="card">
+          <div class="game-logo" style="font-size:24px;" data-i18n="pause.title">GEPOUSEER</div>
+          <div class="btn-row" id="pause-lang-row">
+            <button class="seg-btn" data-lang="af" type="button">AF</button>
+            <button class="seg-btn" data-lang="nl" type="button">NL</button>
+            <button class="seg-btn" data-lang="ru" type="button">RU</button>
+          </div>
+          <button class="primary-btn" id="btn-resume" type="button" data-i18n="menu.resume">Hervat</button>
+          <button class="secondary-btn" id="btn-quit-title" type="button" data-i18n="menu.title">Terug na Titel</button>
+        </div>
+      </div>
+
+      <!-- OPGRADERINGSKERM -->
+      <div class="overlay hidden" id="screen-upgrade">
+        <div class="card">
+          <div class="game-logo" style="font-size:21px;" data-i18n="upgrade.title">SEKTOR SKOON!</div>
+          <p style="font-size:12px; color:#cbd5e1;" data-i18n="upgrade.sub">Kies een opgradering (1–3)</p>
+          <div class="upgrade-list" id="upgrade-list"></div>
+        </div>
+      </div>
+
+      <!-- EINDSKERM -->
+      <div class="overlay hidden" id="screen-end">
+        <div class="card">
+          <div class="game-logo" style="font-size:24px; color:#ef4444;" data-i18n="end.title">SPEL VERBY</div>
+          <div class="stat-grid">
+            <div class="stat-box full">
+              <div class="stat-label" data-i18n="hud.score">Telling</div>
+              <div class="stat-value amber" id="end-score">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="hud.best">Rekord</div>
+              <div class="stat-value cyan" id="end-best">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="hud.sector">Sektor</div>
+              <div class="stat-value" id="end-sector">1</div>
+            </div>
+          </div>
+          <div id="end-record-badge" style="font-size:12px; font-weight:800; color:#10b981; display:none;" data-i18n="end.newbest">★ NUWE REKORD!</div>
+          <button class="primary-btn" id="btn-restart" type="button" data-i18n="menu.restart">Speel Weer</button>
+          <button class="secondary-btn" id="btn-end-title" type="button" data-i18n="menu.title">Terug na Titel</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Regter Beheerpaneel (sigbaar op wye skerms) -->
+    <aside class="side-panel">
+      <div class="panel-header">
+        <span class="brand-title" style="font-size:13px; color:#38bdf8;" data-i18n="side.controls">BEHEER</span>
+      </div>
+      <div class="control-list">
+        <div><strong>WASD / ↑↓←→</strong> — <span data-i18n="ctrl.move">Beweeg</span></div>
+        <div><strong>Shift</strong> — <span data-i18n="ctrl.precision">Presisie (stadig)</span></div>
+        <div><strong>Spasie / E</strong> — <span data-i18n="ctrl.fire">Vuur</span></div>
+        <div><strong>Sleep</strong> — <span data-i18n="ctrl.drag">Raak / Muis</span></div>
+        <div><strong>P</strong> — <span data-i18n="ctrl.pause">Pouse</span></div>
+        <div><strong>1 / 2 / 3</strong> — <span data-i18n="ctrl.upgrade">Opgradering</span></div>
+      </div>
+      <div class="panel-header" style="margin-top:8px;">
+        <span class="brand-title" style="font-size:13px; color:#f59e0b;" data-i18n="side.ship">AKTIEWE SKIP</span>
+      </div>
+      <div class="ship-info" id="side-ship-info"></div>
+      <div style="margin-top:auto; font-size:10px; color:#64748b; line-height:1.45;">
+        GF-001 · Stormvlerk 0.1.0 Rekonstruksie<br>
+        Logiese speelveld: 360×480 @ 60Hz<br>
+        Trefkern-radius: 7 eenhede
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         1. LOKALISERING (Afrikaans verstek, Nederlands, Russies)
+         ===================================================================== */
+      const LOCALES = {
+        af: {
+          "title.sub": "Die Eindelose Inval · 0.1.0",
+          "title.lang": "Taal",
+          "title.ship": "Kies Skip (Hangar)",
+          "title.diff": "Moeilikheid",
+          "diff.1": "Maklik",
+          "diff.2": "Normaal",
+          "diff.3": "Moeilik",
+          "menu.start": "Begin",
+          "menu.resume": "Hervat",
+          "menu.restart": "Speel Weer",
+          "menu.title": "Terug na Titel",
+          "pause.title": "GEPOUSEER",
+          "hud.score": "Telling",
+          "hud.best": "Rekord",
+          "hud.sector": "Sektor",
+          "hud.diff": "Vlak",
+          "hud.lives": "Lewens",
+          "hud.shield": "Skild",
+          "hud.spread": "Spreivuur",
+          "hud.rate": "Vuurtempo",
+          "storage.label": "Berging:",
+          "storage.cookie": "Koekie",
+          "storage.local": "Plaaslik",
+          "storage.session": "Sessie",
+          "side.controls": "BEHEER",
+          "side.ship": "AKTIEWE SKIP",
+          "ctrl.move": "Beweeg",
+          "ctrl.precision": "Presisie (stadig)",
+          "ctrl.fire": "Vuur",
+          "ctrl.drag": "Raak / Muis",
+          "ctrl.pause": "Pouse",
+          "ctrl.upgrade": "Opgradering",
+          "autofire.on": "Outo-vuur: AAN",
+          "autofire.off": "Outo-vuur: AF",
+          "sound.on": "Klank: AAN",
+          "sound.off": "Klank: AF",
+          "upgrade.title": "SEKTOR SKOON!",
+          "upgrade.sub": "Kies een opgradering (1–3)",
+          "upg.spread.t": "Spreivuur",
+          "upg.spread.d": "Voeg ekstra pare syskote by (+500 punte op maks)",
+          "upg.rate.t": "Vinniger Vuur",
+          "upg.rate.d": "Verkort skootinterval (+500 punte op maks)",
+          "upg.heal.t": "Herstel + Skild",
+          "upg.heal.d": "Herstel 1 lewe en voeg +1 skild by",
+          "boss.warn": "WAARSKUWING: MINI-BAAS",
+          "boss.core": "VERNIETIG DIE KERN",
+          "end.title": "SPEL VERBY",
+          "end.newbest": "★ NUWE REKORD!",
+          "ship.valk.desc": "Vinnige ligte jagter. Hoë wendbaarheid, standaard skote.",
+          "ship.renoster.desc": "Swaar gepantserde skip. Begin met +1 skild en sterk skade.",
+          "ship.donder.desc": "Elektriese spreiskip. Begin met wye skootpatroon.",
+          "ship.nagadder.desc": "Presisie-sluipskip. Ekstra vinnige vuurtempo en nou treflyn.",
+          "ship.stormvlerk.desc": "Veelsydige vlootleier. Gebalanseerde spoed, pantser en vuurkrag."
+        },
+        nl: {
+          "title.sub": "De Eindeloze Invasie · 0.1.0",
+          "title.lang": "Taal",
+          "title.ship": "Kies Schip (Hangar)",
+          "title.diff": "Moeilijkheid",
+          "diff.1": "Makkelijk",
+          "diff.2": "Normaal",
+          "diff.3": "Moeilijk",
+          "menu.start": "Start",
+          "menu.resume": "Hervatten",
+          "menu.restart": "Opnieuw Spelen",
+          "menu.title": "Terug naar Titel",
+          "pause.title": "GEPAUZEERD",
+          "hud.score": "Score",
+          "hud.best": "Record",
+          "hud.sector": "Sector",
+          "hud.diff": "Niveau",
+          "hud.lives": "Levens",
+          "hud.shield": "Schild",
+          "hud.spread": "Spreidvuur",
+          "hud.rate": "Vuurtempo",
+          "storage.label": "Opslag:",
+          "storage.cookie": "Cookie",
+          "storage.local": "Lokaal",
+          "storage.session": "Sessie",
+          "side.controls": "BESTURING",
+          "side.ship": "ACTIEF SCHIP",
+          "ctrl.move": "Bewegen",
+          "ctrl.precision": "Precisie (traag)",
+          "ctrl.fire": "Vuren",
+          "ctrl.drag": "Touch / Muis",
+          "ctrl.pause": "Pauze",
+          "ctrl.upgrade": "Verbetering",
+          "autofire.on": "Auto-vuur: AAN",
+          "autofire.off": "Auto-vuur: UIT",
+          "sound.on": "Geluid: AAN",
+          "sound.off": "Geluid: UIT",
+          "upgrade.title": "SECTOR VRIJ!",
+          "upgrade.sub": "Kies een verbetering (1–3)",
+          "upg.spread.t": "Spreidvuur",
+          "upg.spread.d": "Voeg extra zijwaartse schoten toe (+500 ptn op max)",
+          "upg.rate.t": "Sneller Vuur",
+          "upg.rate.d": "Verkort schietinterval (+500 ptn op max)",
+          "upg.heal.t": "Herstel + Schild",
+          "upg.heal.d": "Herstel 1 leven en krijg +1 schild",
+          "boss.warn": "WAARSCHUWING: MINIBAAS",
+          "boss.core": "VERNIETIG DE KERN",
+          "end.title": "SPEL VOORBIJ",
+          "end.newbest": "★ NIEUW RECORD!",
+          "ship.valk.desc": "Snelle lichte jager. Hoge wendbaarheid, standaard schoten.",
+          "ship.renoster.desc": "Zwaar gepantserd schip. Begint met +1 schild en hoge schade.",
+          "ship.donder.desc": "Elektrisch spreidschip. Begint met breed vuurpatroon.",
+          "ship.nagadder.desc": "Precisie-sluipschip. Extra snel vuurtempo en strakke baan.",
+          "ship.stormvlerk.desc": "Veelzijdige vlootleider. Gebalanceerde snelheid en vuurkracht."
+        },
+        ru: {
+          "title.sub": "Бесконечное вторжение · 0.1.0",
+          "title.lang": "Язык",
+          "title.ship": "Выберите корабль (Ангар)",
+          "title.diff": "Сложность",
+          "diff.1": "Легко",
+          "diff.2": "Нормально",
+          "diff.3": "Сложно",
+          "menu.start": "Старт",
+          "menu.resume": "Продолжить",
+          "menu.restart": "Играть снова",
+          "menu.title": "В меню",
+          "pause.title": "ПАУЗА",
+          "hud.score": "Счёт",
+          "hud.best": "Рекорд",
+          "hud.sector": "Сектор",
+          "hud.diff": "Уровень",
+          "hud.lives": "Жизни",
+          "hud.shield": "Щит",
+          "hud.spread": "Залп",
+          "hud.rate": "Темп",
+          "storage.label": "Память:",
+          "storage.cookie": "Cookie",
+          "storage.local": "Локально",
+          "storage.session": "Сеанс",
+          "side.controls": "УПРАВЛЕНИЕ",
+          "side.ship": "КОРАБЛЬ",
+          "ctrl.move": "Движение",
+          "ctrl.precision": "Точность (медл.)",
+          "ctrl.fire": "Огонь",
+          "ctrl.drag": "Касание / Мышь",
+          "ctrl.pause": "Пауза",
+          "ctrl.upgrade": "Улучшение",
+          "autofire.on": "Автоогонь: ВКЛ",
+          "autofire.off": "Автоогонь: ВЫКЛ",
+          "sound.on": "Звук: ВКЛ",
+          "sound.off": "Звук: ВЫКЛ",
+          "upgrade.title": "СЕКТОР ЗАЧИЩЕН!",
+          "upgrade.sub": "Выберите улучшение (1–3)",
+          "upg.spread.t": "Веерный залп",
+          "upg.spread.d": "Добавляет боковые выстрелы (+500 на макс.)",
+          "upg.rate.t": "Скорострельность",
+          "upg.rate.d": "Уменьшает интервал стрельбы (+500 на макс.)",
+          "upg.heal.t": "Ремонт + Щит",
+          "upg.heal.d": "Восстанавливает 1 жизнь и даёт +1 щит",
+          "boss.warn": "ВНИМАНИЕ: МИНИ-БОСС",
+          "boss.core": "УНИЧТОЖЬТЕ ЯДРО",
+          "end.title": "ИГРА ОКОНЧЕНА",
+          "end.newbest": "★ НОВЫЙ РЕКОРД!",
+          "ship.valk.desc": "Быстрый лёгкий перехватчик. Высокая манёвренность.",
+          "ship.renoster.desc": "Тяжёлый бронекорабль. Начинает с +1 щитом и мощным залпом.",
+          "ship.donder.desc": "Электро-корабль. Начинает с широким веерным выстрелом.",
+          "ship.nagadder.desc": "Точный стелс-истребитель. Высокий темп огня.",
+          "ship.stormvlerk.desc": "Универсальный флагман. Баланс скорости, брони и мощи."
+        }
+      };
+
+      let lang = "af";
+      function t(key) {
+        return (LOCALES[lang] && LOCALES[lang][key]) || LOCALES.af[key] || key;
+      }
+
+      /* =====================================================================
+         2. VYF SPEELBARE SKEPE (Hangar)
+         ===================================================================== */
+      const SHIPS = [
+        { id: "valk", name: "Valk", speed: 4.15, fireBase: 7, startSpread: 1, startShield: 0, dmg: 1, hull: "#cbd5e1", accent: "#ef4444", engine: "#38bdf8" },
+        { id: "renoster", name: "Renoster", speed: 3.3, fireBase: 8, startSpread: 1, startShield: 1, dmg: 1.35, hull: "#4d7c5f", accent: "#f59e0b", engine: "#fb923c" },
+        { id: "donder", name: "Dondervoël", speed: 3.65, fireBase: 8, startSpread: 2, startShield: 0, dmg: 0.9, hull: "#3b82f6", accent: "#67e8f9", engine: "#38bdf8" },
+        { id: "nagadder", name: "Nagadder", speed: 3.85, fireBase: 6, startSpread: 1, startShield: 0, dmg: 1, hull: "#334155", accent: "#a855f7", engine: "#c084fc" },
+        { id: "stormvlerk", name: "Stormvlerk", speed: 3.7, fireBase: 7, startSpread: 1, startShield: 0, dmg: 1.1, hull: "#94a3b8", accent: "#f97316", engine: "#fbbf24" }
+      ];
+      let selectedShipId = "stormvlerk";
+      function getShip() {
+        return SHIPS.find((s) => s.id === selectedShipId) || SHIPS[4];
+      }
+
+      /* =====================================================================
+         3. BERGING (Koekie -> localStorage -> Sessie-geheue)
+         ===================================================================== */
+      const sessionScores = {};
+      let activeStorageType = "session";
+
+      function readCookie(name) {
+        try {
+          const m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1") + "=([^;]*)"));
+          return m ? decodeURIComponent(m[1]) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function writeCookie(name, value) {
+        try {
+          const maxAge = 60 * 60 * 24 * 365;
+          document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; max-age=${maxAge}; path=/; SameSite=Lax`;
+          return readCookie(name) === String(value);
+        } catch {
+          return false;
+        }
+      }
+
+      function getBestScore(diff) {
+        const key = `stormvlerk_endless_${diff}`;
+        let best = 0;
+        const cVal = parseInt(readCookie(key), 10);
+        if (Number.isFinite(cVal) && cVal > best) {
+          best = cVal;
+          activeStorageType = "cookie";
+        }
+        try {
+          const lVal = parseInt(window.localStorage.getItem(key), 10);
+          if (Number.isFinite(lVal) && lVal > best) {
+            best = lVal;
+            if (activeStorageType !== "cookie") activeStorageType = "local";
+          }
+        } catch {}
+        if (sessionScores[key] && sessionScores[key] > best) best = sessionScores[key];
+        return best;
+      }
+
+      function saveBestScore(diff, score) {
+        const key = `stormvlerk_endless_${diff}`;
+        const safe = Math.max(0, Math.floor(score));
+        sessionScores[key] = Math.max(sessionScores[key] || 0, safe);
+        if (writeCookie(key, safe)) {
+          activeStorageType = "cookie";
+          return;
+        }
+        try {
+          window.localStorage.setItem(key, String(safe));
+          activeStorageType = "local";
+          return;
+        } catch {}
+        activeStorageType = "session";
+      }
+
+      function storageLabel() {
+        if (activeStorageType === "cookie") return t("storage.cookie");
+        if (activeStorageType === "local") return t("storage.local");
+        return t("storage.session");
+      }
+
+      /* =====================================================================
+         4. WEB AUDIO API SINTETISEERDER (Geen eksterne klanklêers)
+         ===================================================================== */
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudio() {
+        if (isMuted) return;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function sfx(type) {
+        if (isMuted || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "shoot") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.055);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "hit") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(80, now + 0.05);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === "explode") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(32, now + 0.24);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "turret") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(45, now + 0.35);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === "shield") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === "upgrade") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.08);
+          osc.frequency.setValueAtTime(659.25, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === "boss") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.22);
+          osc.frequency.linearRampToValueAtTime(98, now + 0.45);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        }
+      }
+
+      /* =====================================================================
+         5. LOGIESE WÊRELDKONSTANTES (Stormvlerk.md Basis 0.0.2 -> 0.1.0)
+         ===================================================================== */
+      const LW = 360;
+      const LH = 480;
+      const STEP_MS = 1000 / 60;
+      const MAX_DT_PAUSE_MS = 500;
+      const PLAYER_HIT_RADIUS = 7;
+
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(LW * dpr * 2);
+        canvas.height = Math.round(LH * dpr * 2);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      /* =====================================================================
+         6. SPELTOESTAND & SIMULASIE
+         ===================================================================== */
+      let state = "title"; // title | play | pause | upgrade | end
+      let difficulty = 2;  // 1 Maklik, 2 Normaal, 3 Moeilik
+      let autoFire = true;
+      let lastBest = 0;
+      let isNewRecord = false;
+
+      // Agtergrond-parallakslae (prosedureel)
+      const starsFar = Array.from({ length: 70 }, (_, i) => ({
+        x: (i * 97) % LW,
+        y: (i * 173) % LH,
+        r: (i % 3 === 0 ? 1.3 : 0.8),
+        s: 0.25 + (i % 5) * 0.12
+      }));
+      const starsNear = Array.from({ length: 28 }, (_, i) => ({
+        x: (i * 131 + 19) % LW,
+        y: (i * 211 + 43) % LH,
+        r: 1.5,
+        s: 1.1 + (i % 4) * 0.35
+      }));
+      const bgAsteroids = Array.from({ length: 7 }, (_, i) => ({
+        x: (i * 63 + 20) % LW,
+        y: (i * 89) % (LH + 80) - 40,
+        r: 8 + (i % 4) * 5,
+        s: 0.45 + (i % 3) * 0.22,
+        rot: i * 0.9,
+        vRot: (i % 2 === 0 ? 1 : -1) * 0.008
+      }));
+
+      let world = null;
+
+      function createWorld() {
+        const ship = getShip();
+        return {
+          step: 0,
+          sector: 1,
+          sectorStep: 0,
+          score: 0,
+          scrollY: 0,
+          shake: 0,
+          flash: 0,
+          bannerText: "",
+          bannerTimer: 0,
+          player: {
+            x: 180,
+            y: 405,
+            vx: 0,
+            vy: 0,
+            bank: 0,
+            lives: 3,
+            shield: ship.startShield,
+            invuln: 90,
+            spread: ship.startSpread,
+            rateLevel: 1,
+            fireCooldown: 0
+          },
+          bullets: [],
+          enemies: [],
+          particles: [],
+          boss: null,
+          nextId: 1
+        };
+      }
+
+      /* =====================================================================
+         7. INVOER (Sleutelbord, Raak/Muis-sleep, Pouse, Opgraderings 1-3)
+         ===================================================================== */
+      const keys = { left: false, right: false, up: false, down: false, fire: false, precision: false };
+      let pointerActive = false;
+      let pointerX = 180;
+      let pointerY = 405;
+
+      function clientToLogical(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * LW,
+          y: ((clientY - rect.top) / rect.height) * LH
+        };
+      }
+
+      window.addEventListener("keydown", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a") keys.left = true;
+        if (k === "arrowright" || k === "d") keys.right = true;
+        if (k === "arrowup" || k === "w") keys.up = true;
+        if (k === "arrowdown" || k === "s") keys.down = true;
+        if (k === "shift") keys.precision = true;
+        if (k === " " || k === "e") {
+          if (state === "play") e.preventDefault();
+          keys.fire = true;
+          ensureAudio();
+        }
+        if (k === "p") {
+          // BUG-002: P mag nie titel verlaat of eindtelling uitwis nie
+          if (state === "play") setState("pause");
+          else if (state === "pause") setState("play");
+        }
+        if (state === "upgrade") {
+          if (k === "1") applyUpgrade(0);
+          else if (k === "2") applyUpgrade(1);
+          else if (k === "3") applyUpgrade(2);
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a") keys.left = false;
+        if (k === "arrowright" || k === "d") keys.right = false;
+        if (k === "arrowup" || k === "w") keys.up = false;
+        if (k === "arrowdown" || k === "s") keys.down = false;
+        if (k === "shift") keys.precision = false;
+        if (k === " " || k === "e") keys.fire = false;
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (state !== "play") return;
+        ensureAudio();
+        pointerActive = true;
+        const p = clientToLogical(e.clientX, e.clientY);
+        pointerX = p.x;
+        pointerY = p.y - 26;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!pointerActive || state !== "play") return;
+        const p = clientToLogical(e.clientX, e.clientY);
+        pointerX = p.x;
+        pointerY = p.y - 26;
+      });
+
+      const stopPointer = () => { pointerActive = false; };
+      canvas.addEventListener("pointerup", stopPointer);
+      canvas.addEventListener("pointercancel", stopPointer);
+
+      // Auto-pouse by verlies van fokus
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state === "play") setState("pause");
+      });
+      window.addEventListener("blur", () => {
+        if (state === "play") setState("pause");
+      });
+
+      /* =====================================================================
+         8. SPAWN, DEELTJIES & KETTINGONTPLOFFINGS
+         ===================================================================== */
+      function spawnExplosion(x, y, color, count = 14, speed = 2.6, shake = 3) {
+        if (!world) return;
+        world.shake = Math.min(10, Math.max(world.shake, shake));
+        world.flash = Math.min(0.6, world.flash + 0.15);
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.5 + Math.random() * speed;
+          world.particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 18 + Math.floor(Math.random() * 24),
+            maxLife: 42,
+            size: 1.5 + Math.random() * 3.5,
+            color: i % 3 === 0 ? "#fef08a" : color,
+            debris: i % 4 === 0
+          });
+        }
+      }
+
+      function spawnWaveGroup(count, patternType, baseX) {
+        for (let i = 0; i < count; i++) {
+          const x = baseX + (i - (count - 1) / 2) * 44;
+          world.enemies.push({
+            id: world.nextId++,
+            x: Math.max(28, Math.min(LW - 28, x)),
+            y: -24 - i * 16,
+            vy: 0.75 + difficulty * 0.08,
+            vx: (patternType === 1 ? (i % 2 === 0 ? 0.4 : -0.4) : 0),
+            hp: 2 + Math.floor((world.sector - 1) / 3) + (difficulty === 3 ? 1 : 0),
+            age: 0,
+            pattern: patternType
+          });
+        }
+      }
+
+      function spawnMiniBoss() {
+        const coreHp = Math.min(84, 34 + (world.sector - 1) * 4);
+        world.boss = {
+          x: 180,
+          y: -70,
+          targetY: 96,
+          dir: 1,
+          coreHp,
+          maxCoreHp: coreHp,
+          leftTurret: { offsetX: -54, offsetY: 16, hp: 8, maxHp: 8, alive: true, cooldown: 55 },
+          rightTurret: { offsetX: 54, offsetY: 16, hp: 8, maxHp: 8, alive: true, cooldown: 70 },
+          coreCooldown: 90,
+          age: 0
+        };
+        world.bannerText = t("boss.warn");
+        world.bannerTimer = 150;
+        sfx("boss");
+      }
+
+      function fireEnemyBullet(x, y, angle, speed, color = "#fb7185") {
+        world.bullets.push({
+          fromPlayer: false,
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 4.5,
+          color
+        });
+      }
+
+      function damagePlayer() {
+        const p = world.player;
+        if (p.invuln > 0) return;
+
+        if (p.shield > 0) {
+          p.shield -= 1;
+          p.invuln = 105;
+          spawnExplosion(p.x, p.y, "#38bdf8", 18, 3.2, 5);
+          sfx("shield");
+          // Maak nabygeleë skote skoon vir regverdigheid
+          world.bullets = world.bullets.filter((b) => b.fromPlayer || Math.hypot(b.x - p.x, b.y - p.y) > 58);
+          return;
+        }
+
+        p.lives -= 1;
+        p.invuln = 105;
+        spawnExplosion(p.x, p.y, "#ef4444", 26, 3.8, 7);
+        sfx("explode");
+        world.bullets = world.bullets.filter((b) => b.fromPlayer || Math.hypot(b.x - p.x, b.y - p.y) > 70);
+
+        if (p.lives <= 0) {
+          finishGame();
+        }
+      }
+
+      function finishGame() {
+        const prevBest = getBestScore(difficulty);
+        isNewRecord = world.score > prevBest;
+        saveBestScore(difficulty, world.score);
+        lastBest = getBestScore(difficulty);
+        setState("end");
+      }
+
+      /* =====================================================================
+         9. VASTE 60HZ SIMULASIESTAP
+         ===================================================================== */
+      function stepSimulation() {
+        world.step++;
+        world.sectorStep++;
+        world.scrollY += 1.4;
+        if (world.shake > 0) world.shake *= 0.85;
+        if (world.flash > 0) world.flash *= 0.86;
+        if (world.bannerTimer > 0) world.bannerTimer--;
+
+        // Agtergrond-opdatering
+        for (const s of starsFar) { s.y = (s.y + s.s) % LH; }
+        for (const s of starsNear) { s.y = (s.y + s.s) % LH; }
+        for (const a of bgAsteroids) {
+          a.y += a.s;
+          a.rot += a.vRot;
+          if (a.y > LH + 40) {
+            a.y = -40;
+            a.x = Math.random() * LW;
+          }
+        }
+
+        const p = world.player;
+        const ship = getShip();
+        if (p.invuln > 0) p.invuln--;
+
+        // Spelerbeweging
+        let dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        let dy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+        const speed = ship.speed * (keys.precision ? 0.5 : 1.0);
+
+        if (dx !== 0 || dy !== 0) {
+          const len = Math.hypot(dx, dy);
+          p.vx = (dx / len) * speed;
+          p.vy = (dy / len) * speed;
+          p.x += p.vx;
+          p.y += p.vy;
+        } else if (pointerActive) {
+          const pdx = pointerX - p.x;
+          const pdy = pointerY - p.y;
+          const dist = Math.hypot(pdx, pdy);
+          if (dist > 1) {
+            const move = Math.min(dist, speed * 1.35);
+            p.vx = (pdx / dist) * move;
+            p.vy = (pdy / dist) * move;
+            p.x += p.vx;
+            p.y += p.vy;
+          } else {
+            p.vx = 0;
+            p.vy = 0;
+          }
+        } else {
+          p.vx = 0;
+          p.vy = 0;
+        }
+
+        // Begrens binne speelveld (Stormvlerk.md: x 15..345, y 22..458)
+        p.x = Math.max(15, Math.min(345, p.x));
+        p.y = Math.max(22, Math.min(458, p.y));
+
+        // 2.5D kanteling (bank)
+        const targetBank = Math.max(-1, Math.min(1, p.vx / 3.4));
+        p.bank += (targetBank - p.bank) * 0.22;
+
+        // Spelervuur
+        if (p.fireCooldown > 0) p.fireCooldown--;
+        const wantsFire = autoFire || keys.fire || pointerActive;
+        if (wantsFire && p.fireCooldown <= 0) {
+          const interval = Math.max(3, ship.fireBase - (p.rateLevel - 1));
+          p.fireCooldown = interval;
+          const dmg = ship.dmg;
+          // Middelskoot
+          world.bullets.push({ fromPlayer: true, x: p.x, y: p.y - 12, vx: 0, vy: -8, r: 4, dmg, color: "#38bdf8" });
+          // Spreipare
+          for (let s = 1; s < p.spread; s++) {
+            const off = s * 7;
+            const ang = s * 0.11;
+            world.bullets.push({ fromPlayer: true, x: p.x - off, y: p.y - 6, vx: -Math.sin(ang) * 8, vy: -Math.cos(ang) * 8, r: 3.5, dmg, color: "#7dd3fc" });
+            world.bullets.push({ fromPlayer: true, x: p.x + off, y: p.y - 6, vx: Math.sin(ang) * 8, vy: -Math.cos(ang) * 8, r: 3.5, dmg, color: "#7dd3fc" });
+          }
+          sfx("shoot");
+        }
+
+        // Sektor-tydlyn (BUG-001 bewaar: 4x3 vanaf stap 0, 4x4 vanaf stap 480, Mini-baas by 1320)
+        if (!world.boss) {
+          if (world.sectorStep === 1) spawnWaveGroup(3, 0, 100);
+          else if (world.sectorStep === 120) spawnWaveGroup(3, 0, 260);
+          else if (world.sectorStep === 240) spawnWaveGroup(3, 0, 140);
+          else if (world.sectorStep === 360) spawnWaveGroup(3, 0, 220);
+          else if (world.sectorStep === 480) spawnWaveGroup(4, 1, 180);
+          else if (world.sectorStep === 600) spawnWaveGroup(4, 1, 120);
+          else if (world.sectorStep === 720) spawnWaveGroup(4, 1, 240);
+          else if (world.sectorStep === 840) spawnWaveGroup(4, 1, 180);
+          else if (world.sectorStep === 1320) spawnMiniBoss();
+        }
+
+        // Gewone vyande
+        for (let i = world.enemies.length - 1; i >= 0; i--) {
+          const e = world.enemies[i];
+          e.age++;
+          e.x += e.vx;
+          e.y += e.vy;
+          if (e.x < 22 || e.x > LW - 22) e.vx *= -1;
+
+          // Salvo's op ouderdom 58, 114 en 170
+          if (e.y > 10 && e.y < LH - 40 && (e.age === 58 || e.age === 114 || e.age === 170)) {
+            const spd = 2.0 + difficulty * 0.35 + Math.min(1.0, world.sector * 0.08);
+            if (e.pattern === 0) {
+              const ang = Math.atan2(p.y - e.y, p.x - e.x);
+              fireEnemyBullet(e.x, e.y + 8, ang, spd, "#fb7185");
+              if (difficulty >= 2) {
+                fireEnemyBullet(e.x, e.y + 8, ang - 0.24, spd * 0.94, "#fda4af");
+                fireEnemyBullet(e.x, e.y + 8, ang + 0.24, spd * 0.94, "#fda4af");
+              }
+            } else {
+              const base = Math.PI / 2;
+              fireEnemyBullet(e.x, e.y + 8, base - 0.35, spd, "#f59e0b");
+              fireEnemyBullet(e.x, e.y + 8, base, spd, "#fbbf24");
+              fireEnemyBullet(e.x, e.y + 8, base + 0.35, spd, "#f59e0b");
+            }
+          }
+
+          if (e.y > LH + 36) world.enemies.splice(i, 1);
+        }
+
+        // Mini-baas
+        const b = world.boss;
+        if (b) {
+          b.age++;
+          if (b.y < b.targetY) {
+            b.y += 1.25;
+          } else {
+            b.x += b.dir * (0.75 + difficulty * 0.12);
+            if (b.x < 92 || b.x > LW - 92) b.dir *= -1;
+          }
+
+          const spd = 2.1 + difficulty * 0.32;
+          // Sytorings (stop dadelik as vernietig!)
+          for (const tObj of [b.leftTurret, b.rightTurret]) {
+            if (!tObj.alive) continue;
+            tObj.cooldown--;
+            if (tObj.cooldown <= 0 && b.y >= b.targetY - 10) {
+              tObj.cooldown = Math.max(40, 88 - difficulty * 10);
+              const tx = b.x + tObj.offsetX;
+              const ty = b.y + tObj.offsetY;
+              const ang = Math.atan2(p.y - ty, p.x - tx);
+              fireEnemyBullet(tx, ty + 8, ang - 0.18, spd, "#f59e0b");
+              fireEnemyBullet(tx, ty + 8, ang + 0.18, spd, "#f59e0b");
+            }
+          }
+
+          // Kernvuur (waaier / ring)
+          b.coreCooldown--;
+          if (b.coreCooldown <= 0 && b.y >= b.targetY - 10) {
+            b.coreCooldown = Math.max(48, 95 - difficulty * 12);
+            const count = 6 + difficulty * 2;
+            const offset = (b.age * 0.05);
+            for (let k = 0; k < count; k++) {
+              const ang = offset + (k / count) * Math.PI * 2;
+              fireEnemyBullet(b.x, b.y + 18, ang, spd * 0.88, "#fb7185");
+            }
+          }
+        }
+
+        // Skote en botsings
+        for (let i = world.bullets.length - 1; i >= 0; i--) {
+          const bul = world.bullets[i];
+          bul.x += bul.vx;
+          bul.y += bul.vy;
+          if (bul.x < -16 || bul.x > LW + 16 || bul.y < -16 || bul.y > LH + 16) {
+            world.bullets.splice(i, 1);
+            continue;
+          }
+
+          if (bul.fromPlayer) {
+            let hit = false;
+            // Teen gewone vyande
+            for (let j = world.enemies.length - 1; j >= 0; j--) {
+              const e = world.enemies[j];
+              if (Math.hypot(bul.x - e.x, bul.y - e.y) < 16) {
+                e.hp -= bul.dmg || 1;
+                hit = true;
+                if (e.hp <= 0) {
+                  world.score += 100;
+                  spawnExplosion(e.x, e.y, "#f97316", 12, 2.5, 2.5);
+                  sfx("explode");
+                  world.enemies.splice(j, 1);
+                } else {
+                  sfx("hit");
+                }
+                break;
+              }
+            }
+
+            // Teen mini-baas
+            if (!hit && world.boss) {
+              const bx = world.boss;
+              // Sytorings
+              for (const tObj of [bx.leftTurret, bx.rightTurret]) {
+                if (!tObj.alive) continue;
+                const tx = bx.x + tObj.offsetX;
+                const ty = bx.y + tObj.offsetY;
+                if (Math.hypot(bul.x - tx, bul.y - ty) < 19) {
+                  tObj.hp -= bul.dmg || 1;
+                  hit = true;
+                  if (tObj.hp <= 0) {
+                    tObj.alive = false;
+                    world.score += 500;
+                    spawnExplosion(tx, ty, "#f59e0b", 24, 3.4, 6);
+                    sfx("turret");
+                  } else {
+                    sfx("hit");
+                  }
+                  break;
+                }
+              }
+              // Kern
+              if (!hit && Math.hypot(bul.x - bx.x, bul.y - bx.y) < 28) {
+                bx.coreHp -= bul.dmg || 1;
+                hit = true;
+                if (bx.coreHp <= 0) {
+                  world.score += 2500;
+                  spawnExplosion(bx.x, bx.y, "#ef4444", 42, 4.4, 9);
+                  sfx("turret");
+                  world.boss = null;
+                  world.bullets = world.bullets.filter((x) => x.fromPlayer);
+                  world.enemies = [];
+                  setState("upgrade");
+                } else {
+                  sfx("hit");
+                }
+              }
+            }
+
+            if (hit) world.bullets.splice(i, 1);
+          } else {
+            // Vyandeskoot teen speler trefkern (radius < 7)
+            if (Math.hypot(bul.x - p.x, bul.y - p.y) < PLAYER_HIT_RADIUS) {
+              world.bullets.splice(i, 1);
+              damagePlayer();
+              if (state !== "play") return;
+            }
+          }
+        }
+
+        // Deeltjies
+        for (let i = world.particles.length - 1; i >= 0; i--) {
+          const pt = world.particles[i];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vx *= 0.96;
+          pt.vy *= 0.96;
+          pt.life--;
+          if (pt.life <= 0) world.particles.splice(i, 1);
+        }
+      }
+
+      /* =====================================================================
+         10. 2.5D TEKENLAAG (Canvas 2D — Hoë kontras & industriële detail)
+         ===================================================================== */
+      function drawBackground() {
+        const scroll = world ? world.scrollY : performance.now() * 0.04;
+
+        // Diep ruimtegradiënt
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, LH);
+        bgGrad.addColorStop(0, "#050914");
+        bgGrad.addColorStop(0.55, "#0a1326");
+        bgGrad.addColorStop(1, "#060b16");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, LW, LH);
+
+        // Newellaag
+        const nebY = (scroll * 0.12) % (LH + 260) - 130;
+        const neb = ctx.createRadialGradient(90, nebY + 80, 10, 90, nebY + 80, 160);
+        neb.addColorStop(0, "rgba(56, 189, 248, 0.11)");
+        neb.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, LW, LH);
+
+        // Ver sterre
+        ctx.fillStyle = "rgba(226, 232, 240, 0.65)";
+        for (const s of starsFar) {
+          ctx.fillRect(s.x, s.y, s.r, s.r);
+        }
+
+        // Planeetrand (Aardbaan)
+        const planetY = 120 + Math.sin(scroll * 0.002) * 14;
+        const pGrad = ctx.createRadialGradient(350, planetY, 30, 350, planetY, 175);
+        pGrad.addColorStop(0, "#1e3a5f");
+        pGrad.addColorStop(0.75, "#0f2038");
+        pGrad.addColorStop(0.95, "#38bdf8");
+        pGrad.addColorStop(1, "rgba(56,189,248,0)");
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.arc(350, planetY, 175, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Massiewe industriële ruimtestasie in parallaks (dekorlaag)
+        const stY = (scroll * 0.35) % (LH + 380) - 190;
+        ctx.save();
+        ctx.translate(180, stY);
+        ctx.globalAlpha = 0.42;
+
+        // Dokring
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(-85, 0, 48, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Sonpanele
+        ctx.fillStyle = "#1e3a8a";
+        ctx.fillRect(-165, -8, 42, 16);
+        ctx.fillRect(-46, -8, 42, 16);
+        ctx.strokeStyle = "#60a5fa";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-165, -8, 42, 16);
+        ctx.strokeRect(-46, -8, 42, 16);
+
+        // Lanseerbaan met knipperende liggies
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(-102, -90, 34, 180);
+        const blink = Math.floor(scroll / 14) % 2 === 0;
+        for (let ly = -72; ly <= 72; ly += 24) {
+          ctx.fillStyle = blink ? "#f59e0b" : "#38bdf8";
+          ctx.fillRect(-98, ly, 3, 5);
+          ctx.fillRect(-75, ly, 3, 5);
+        }
+        ctx.restore();
+
+        // Asteroïdes (dekor)
+        for (const a of bgAsteroids) {
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(a.rot);
+          ctx.fillStyle = "rgba(71, 85, 105, 0.45)";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-a.r, -a.r * 0.4);
+          ctx.lineTo(-a.r * 0.2, -a.r);
+          ctx.lineTo(a.r * 0.8, -a.r * 0.6);
+          ctx.lineTo(a.r, a.r * 0.3);
+          ctx.lineTo(a.r * 0.1, a.r);
+          ctx.lineTo(-a.r * 0.8, a.r * 0.6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Naby sterre
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        for (const s of starsNear) {
+          ctx.fillRect(s.x, s.y, s.r, s.r * 1.4);
+        }
+      }
+
+      function drawPlayer(p) {
+        const ship = getShip();
+        ctx.save();
+        ctx.translate(p.x, p.y);
+
+        // Skild-aura
+        if (p.shield > 0) {
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 21, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Kantel-skaal vir 2.5D-effek
+        ctx.scale(1 - Math.abs(p.bank) * 0.22, 1);
+
+        // Enjinvlam
+        const flame = 8 + Math.random() * 6;
+        ctx.fillStyle = ship.engine;
+        ctx.beginPath();
+        ctx.moveTo(-5, 11);
+        ctx.lineTo(0, 11 + flame);
+        ctx.lineTo(5, 11);
+        ctx.closePath();
+        ctx.fill();
+
+        // Romp (flikker liggies tydens beskerming)
+        if (p.invuln > 0 && Math.floor(p.invuln / 4) % 2 === 0) {
+          ctx.globalAlpha = 0.55;
+        }
+
+        ctx.fillStyle = ship.hull;
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -16);
+        ctx.lineTo(14, 10);
+        ctx.lineTo(6, 12);
+        ctx.lineTo(0, 7);
+        ctx.lineTo(-6, 12);
+        ctx.lineTo(-14, 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Aksent-panele
+        ctx.fillStyle = ship.accent;
+        ctx.fillRect(-10, 3, 4, 6);
+        ctx.fillRect(6, 3, 4, 6);
+
+        // Kajuit
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.ellipse(0, -3, 3.2, 5.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        // BUG-003: Die trefkern bly ALTYD skerp sigbaar bo alle effekte
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.fillStyle = keys.precision ? "#fef08a" : "#ffffff";
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = keys.precision ? 2.5 : 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, keys.precision ? PLAYER_HIT_RADIUS : 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawEnemies() {
+        for (const e of world.enemies) {
+          ctx.save();
+          ctx.translate(e.x, e.y);
+          ctx.fillStyle = e.pattern === 0 ? "#dc2626" : "#d97706";
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 14);
+          ctx.lineTo(14, -6);
+          ctx.lineTo(6, -12);
+          ctx.lineTo(-6, -12);
+          ctx.lineTo(-14, -6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(-3, 2, 6, 4);
+          ctx.restore();
+        }
+      }
+
+      function drawBoss(b) {
+        ctx.save();
+        ctx.translate(b.x, b.y);
+
+        // Hoofromp
+        ctx.fillStyle = "#334155";
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-72, -12);
+        ctx.lineTo(-42, -32);
+        ctx.lineTo(42, -32);
+        ctx.lineTo(72, -12);
+        ctx.lineTo(54, 24);
+        ctx.lineTo(0, 34);
+        ctx.lineTo(-54, 24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Sytorings
+        for (const tObj of [b.leftTurret, b.rightTurret]) {
+          ctx.save();
+          ctx.translate(tObj.offsetX, tObj.offsetY);
+          if (tObj.alive) {
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath();
+            ctx.arc(0, 0, 15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(-4, 4, 8, 12);
+            // HP-balkie
+            ctx.fillStyle = "rgba(0,0,0,0.6)";
+            ctx.fillRect(-14, -22, 28, 4);
+            ctx.fillStyle = "#fbbf24";
+            ctx.fillRect(-14, -22, 28 * (tObj.hp / tObj.maxHp), 4);
+          } else {
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.arc(0, 0, 10, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Kern
+        const pulse = 0.85 + Math.sin(b.age * 0.14) * 0.15;
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(0, 4, 18 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(0, 4, 8 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        // Baas HP-balk boaan
+        ctx.fillStyle = "rgba(6, 10, 19, 0.82)";
+        ctx.fillRect(42, 38, LW - 84, 8);
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(43, 39, (LW - 86) * Math.max(0, b.coreHp / b.maxCoreHp), 6);
+      }
+
+      function render() {
+        const sx = canvas.width / LW;
+        const sy = canvas.height / LH;
+        ctx.save();
+        ctx.scale(sx, sy);
+
+        if (world && world.shake > 0.2) {
+          ctx.translate((Math.random() - 0.5) * world.shake, (Math.random() - 0.5) * world.shake);
+        }
+
+        drawBackground();
+
+        if (world) {
+          // Deeltjies onder die koeëls
+          for (const pt of world.particles) {
+            ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+          }
+          ctx.globalAlpha = 1;
+
+          drawEnemies();
+          if (world.boss) drawBoss(world.boss);
+
+          // Eie skote (lankwerpige koeler vorm)
+          for (const bul of world.bullets) {
+            if (!bul.fromPlayer) continue;
+            ctx.fillStyle = bul.color;
+            ctx.fillRect(bul.x - 1.8, bul.y - 7, 3.6, 14);
+          }
+
+          // Speler & trefkern
+          drawPlayer(world.player);
+
+          // Vyandelike skote (helder kern + donker rand, heel bo)
+          for (const bul of world.bullets) {
+            if (bul.fromPlayer) continue;
+            ctx.fillStyle = "#090d16";
+            ctx.beginPath();
+            ctx.arc(bul.x, bul.y, bul.r + 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = bul.color;
+            ctx.beginPath();
+            ctx.arc(bul.x, bul.y, bul.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(bul.x, bul.y, bul.r * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Baas-waarskuwing
+          if (world.bannerTimer > 0) {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+            ctx.fillRect(24, 150, LW - 48, 34);
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(24, 150, LW - 48, 34);
+            ctx.fillStyle = "#fef08a";
+            ctx.font = "bold 13px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(world.bannerText, LW / 2, 172);
+          }
+        }
+
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         11. KOPPELVLAK, TOESTANDE & OPGRADERINGS
+         ===================================================================== */
+      function setState(newState) {
+        state = newState;
+        document.getElementById("screen-title").classList.toggle("hidden", state !== "title");
+        document.getElementById("screen-pause").classList.toggle("hidden", state !== "pause");
+        document.getElementById("screen-upgrade").classList.toggle("hidden", state !== "upgrade");
+        document.getElementById("screen-end").classList.toggle("hidden", state !== "end");
+
+        if (state === "upgrade") renderUpgrades();
+        if (state === "end") {
+          document.getElementById("end-score").textContent = world.score;
+          document.getElementById("end-best").textContent = lastBest;
+          document.getElementById("end-sector").textContent = world.sector;
+          document.getElementById("end-record-badge").style.display = isNewRecord ? "block" : "none";
+        }
+        updateUI();
+      }
+
+      function renderUpgrades() {
+        const list = document.getElementById("upgrade-list");
+        const opts = [
+          { title: t("upg.spread.t"), desc: t("upg.spread.d") },
+          { title: t("upg.rate.t"), desc: t("upg.rate.d") },
+          { title: t("upg.heal.t"), desc: t("upg.heal.d") }
+        ];
+        list.innerHTML = "";
+        opts.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "upgrade-card";
+          btn.innerHTML = `<div class="upgrade-key">${idx + 1}</div><div><div class="upgrade-title">${opt.title}</div><div class="upgrade-desc">${opt.desc}</div></div>`;
+          btn.addEventListener("click", () => applyUpgrade(idx));
+          list.appendChild(btn);
+        });
+      }
+
+      function applyUpgrade(idx) {
+        if (!world || state !== "upgrade") return;
+        const p = world.player;
+        if (idx === 0) {
+          if (p.spread < 4) p.spread++;
+          else world.score += 500;
+        } else if (idx === 1) {
+          if (p.rateLevel < 5) p.rateLevel++;
+          else world.score += 500;
+        } else if (idx === 2) {
+          p.lives = Math.min(5, p.lives + 1);
+          p.shield = Math.min(4, p.shield + 1);
+        }
+        sfx("upgrade");
+        world.sector++;
+        world.sectorStep = 0;
+        p.invuln = 90;
+        setState("play");
+      }
+
+      function renderShipSelector() {
+        const row = document.getElementById("ship-row");
+        row.innerHTML = "";
+        SHIPS.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `ship-card ${s.id === selectedShipId ? "active" : ""}`;
+          btn.innerHTML = `<span style="width:12px;height:12px;border-radius:3px;background:${s.hull};border:2px solid ${s.accent};display:block;"></span><span>${s.name.slice(0, 6)}</span>`;
+          btn.addEventListener("click", () => {
+            selectedShipId = s.id;
+            renderShipSelector();
+            updateUI();
+          });
+          row.appendChild(btn);
+        });
+        const s = getShip();
+        const desc = `${s.name} — ${t("ship." + s.id + ".desc")}`;
+        document.getElementById("ship-info").textContent = desc;
+        document.getElementById("side-ship-info").textContent = desc;
+      }
+
+      function updateUI() {
+        // i18n
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-lang]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-lang") === lang);
+        });
+        document.querySelectorAll("[data-diff]").forEach((el) => {
+          el.classList.toggle("active", Number(el.getAttribute("data-diff")) === difficulty);
+        });
+
+        const best = getBestScore(difficulty);
+        const sLbl = storageLabel();
+        document.getElementById("side-best").textContent = best;
+        document.getElementById("side-diff").textContent = t("diff." + difficulty);
+        document.getElementById("side-storage").textContent = sLbl;
+        document.getElementById("title-best-label").textContent = `${t("hud.best")}: ${best}`;
+        document.getElementById("title-storage-label").textContent = sLbl;
+        document.getElementById("side-autofire-btn").textContent = autoFire ? t("autofire.on") : t("autofire.off");
+        document.getElementById("side-mute-btn").textContent = isMuted ? t("sound.off") : t("sound.on");
+        document.getElementById("btn-mute").textContent = isMuted ? "🔇" : "🔊";
+        document.getElementById("btn-autofire").style.opacity = autoFire ? "1" : "0.45";
+
+        if (world) {
+          document.getElementById("side-score").textContent = world.score;
+          document.getElementById("side-sector").textContent = world.sector;
+          document.getElementById("side-lives").textContent = world.player.lives;
+          document.getElementById("side-shield").textContent = world.player.shield;
+          document.getElementById("side-spread").textContent = world.player.spread;
+          document.getElementById("side-rate").textContent = world.player.rateLevel;
+          document.getElementById("hud-score").textContent = world.score;
+          document.getElementById("hud-sector").textContent = `S${world.sector}`;
+          document.getElementById("hud-vitals").textContent = `${"♥".repeat(Math.max(0, world.player.lives))} · ⛨ ${world.player.shield}`;
+          document.getElementById("hud-weapon").textContent = `W${world.player.spread} · R${world.player.rateLevel}`;
+        }
+        renderShipSelector();
+      }
+
+      // Knop-gebeure
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lang = btn.getAttribute("data-lang");
+          updateUI();
+          if (state === "upgrade") renderUpgrades();
+        });
+      });
+      document.querySelectorAll("[data-diff]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          difficulty = Number(btn.getAttribute("data-diff"));
+          updateUI();
+        });
+      });
+      document.getElementById("btn-start").addEventListener("click", () => {
+        ensureAudio();
+        world = createWorld();
+        setState("play");
+      });
+      document.getElementById("btn-restart").addEventListener("click", () => {
+        ensureAudio();
+        world = createWorld();
+        setState("play");
+      });
+      document.getElementById("btn-resume").addEventListener("click", () => setState("play"));
+      document.getElementById("btn-quit-title").addEventListener("click", () => setState("title"));
+      document.getElementById("btn-end-title").addEventListener("click", () => setState("title"));
+      document.getElementById("btn-pause").addEventListener("click", () => {
+        if (state === "play") setState("pause");
+        else if (state === "pause") setState("play");
+      });
+      const toggleMute = () => {
+        isMuted = !isMuted;
+        if (!isMuted) ensureAudio();
+        updateUI();
+      };
+      const toggleAuto = () => {
+        autoFire = !autoFire;
+        updateUI();
+      };
+      document.getElementById("btn-mute").addEventListener("click", toggleMute);
+      document.getElementById("side-mute-btn").addEventListener("click", toggleMute);
+      document.getElementById("btn-autofire").addEventListener("click", toggleAuto);
+      document.getElementById("side-autofire-btn").addEventListener("click", toggleAuto);
+
+      /* =====================================================================
+         12. HOOFLUS (Vaste 60Hz tydstap + >500ms outo-pouse)
+         ===================================================================== */
+      let lastTime = 0;
+      let acc = 0;
+
+      function loop(now) {
+        if (!lastTime) lastTime = now;
+        const dt = now - lastTime;
+        lastTime = now;
+
+        if (dt > MAX_DT_PAUSE_MS && state === "play") {
+          setState("pause");
+        } else if (state === "play" && world) {
+          acc += Math.min(dt, 200);
+          while (acc >= STEP_MS && state === "play") {
+            stepSimulation();
+            acc -= STEP_MS;
+          }
+          if (world.step % 4 === 0) updateUI();
+        }
+
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      updateUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
