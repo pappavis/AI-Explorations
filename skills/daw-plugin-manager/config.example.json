@@ -1,0 +1,18 @@
+{
+  "language": "af",
+  "startup_action": "menu",
+  "scan_default_locations": true,
+  "scan_external_volumes": true,
+  "additional_scan_paths": [],
+  "backup_locations": [
+    "/Volumes/data1/backups",
+    "~/Downloads"
+  ],
+  "backup_format": "7z",
+  "verify_backup": true,
+  "safe_mode": true,
+  "dry_run": true,
+  "use_colors": true,
+  "use_emojis": true,
+  "report_formats": ["html", "csv", "json", "markdown"]
+}
